@@ -87,6 +87,10 @@ services:
       
       # Client URL (Vite dev server)
       CLIENT_URL: http://localhost:5173
+      
+      # Hex-core (Python Agent) Configuration
+      HEX_CORE_URL: http://pyagent:8000
+      PYAGENT_API_KEY: ${PYAGENT_API_KEY:-change-me}
     
     volumes:
       - ./server:/app
@@ -96,10 +100,11 @@ services:
     depends_on:
       - mongodb
       - redis
+      - pyagent
     networks:
       - tripblip-dev-network
 
-  # Python Agent API
+  # Python Agent API (hex-core)
   pyagent:
     build:
       context: ./hex-core
@@ -107,17 +112,58 @@ services:
     container_name: tripblip-pyagent-dev
     restart: unless-stopped
     environment:
+      # OpenAI Configuration
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      AI_TEMPERATURE: ${AI_TEMPERATURE:-0.7}
+      AI_MAX_TOKENS: ${AI_MAX_TOKENS:-500}
+      AI_TOP_P: ${AI_TOP_P:-1.0}
+      
+      # API Configuration
       CORS_ORIGIN: http://localhost:5173
       NODE_BACKEND_URL: http://backend:5000
       PYAGENT_API_KEY: ${PYAGENT_API_KEY:-change-me}
+      
+      # MongoDB Configuration
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_DB: ${MONGO_DB:-tripblip_mag}
+      MONGO_USER: ${MONGO_ROOT_USER:-admin}
+      MONGO_PASSWORD: ${MONGO_ROOT_PASSWORD:-password}
+      MONGO_AUTH_SOURCE: admin
+      
+      # Redis Configuration (optional)
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redispassword}
+      
+      # Logging
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      
+      # Haystack/RAG Configuration
+      CHROMA_MODE: in-memory
+      
+      # Service Configuration
+      MAX_CONCURRENT_REQUESTS: ${MAX_CONCURRENT_REQUESTS:-100}
     ports:
       - "8000:8000"
+    volumes:
+      - ./hex-core:/app
+      - /app/__pycache__
+      - /app/.pytest_cache
+      - hex_core_logs:/app/logs
     depends_on:
+      - mongodb
+      - redis
       - backend
     networks:
       - tripblip-dev-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
   # Frontend with Vite HMR
   frontend-dev:
@@ -140,6 +186,7 @@ services:
       - /app/node_modules  # Prevent node_modules from being overwritten
     depends_on:
       - backend
+      - pyagent
     networks:
       - tripblip-dev-network
 
@@ -147,6 +194,8 @@ volumes:
   mongodb_dev_data:
     driver: local
   redis_dev_data:
+    driver: local
+  hex_core_logs:
     driver: local
 
 networks:
