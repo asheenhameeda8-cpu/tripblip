@@ -202,47 +202,131 @@ router.post('/:id/messages', authenticateJWT, async (req, res) => {
     await groupChat.populate('messages.userId', 'name email');
     const populatedMessage = groupChat.messages[groupChat.messages.length - 1];
 
-    // If AI is enabled and it's a regular text message, get AI response
+    // Index message in hex-core RAG pipeline (async, don't wait)
+    if (type === 'text') {
+      const hexCoreUrl = process.env.HEX_CORE_URL || 'http://localhost:8000';
+      const hexCoreApiKey = process.env.PYAGENT_API_KEY;
+      
+      // Fire and forget - don't block on indexing
+      (async () => {
+        try {
+          const axios = require('axios');
+          await axios.post(
+            `${hexCoreUrl}/api/group-chat/assistant/index`,
+            {
+              group_chat_id: id.toString(),
+              user_id: userId.toString(),
+              message: content,
+              message_type: type,
+              metadata: metadata || {}
+            },
+            {
+              headers: {
+                'x-api-key': hexCoreApiKey,
+                'Content-Type': 'application/json'
+              },
+              timeout: 5000
+            }
+          );
+        } catch (indexError) {
+          // Log but don't fail the request
+          logger.warn('Failed to index message in hex-core', { error: indexError.message });
+        }
+      })();
+    }
+
+    // Emit real-time event to all group chat members (pulled from DB)
+    const io = req.io;
+    if (io) {
+      io.to(`groupchat_${id}`).emit('new_group_message', {
+        groupId: id,
+        message: {
+          _id: populatedMessage._id,
+          userId: {
+            _id: populatedMessage.userId._id,
+            name: populatedMessage.userId.name,
+            email: populatedMessage.userId.email
+          },
+          content: populatedMessage.content,
+          type: populatedMessage.type,
+          metadata: populatedMessage.metadata,
+          timestamp: populatedMessage.timestamp,
+          edited: populatedMessage.edited,
+          editedAt: populatedMessage.editedAt
+        },
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    // If AI is enabled and it's a regular text message, get AI response from hex-core
     let aiResponse = null;
     if (groupChat.aiEnabled && type === 'text') {
       try {
-        // Get recent messages for context (last 10 messages)
+        const hexCoreUrl = process.env.HEX_CORE_URL || 'http://localhost:8000';
+        const hexCoreApiKey = process.env.PYAGENT_API_KEY;
+        
+        // Get recent messages for context
         const recentMessages = groupChat.messages.slice(-10).map(m => ({
           role: m.userId.toString() === userId ? 'user' : 'assistant',
           content: m.content
         }));
 
-        // Add system context
-        const systemMessage = {
-          role: 'system',
-          content: `${groupChat.aiContext}\n\nThis is a group chat for planning trips. The group is called "${groupChat.name}". Help coordinate activities, suggest ideas, and answer questions.`
-        };
-
-        const messagesForAI = [systemMessage, ...recentMessages];
-
-        // Get AI response
-        const aiResult = await agentService.sendMessage(
-          `groupchat_${id}`,
-          userId,
-          content,
-          { groupChatId: id, context: messagesForAI }
+        // Call hex-core AI assistant
+        const axios = require('axios');
+        const aiResult = await axios.post(
+          `${hexCoreUrl}/api/group-chat/assistant/message`,
+          {
+            group_chat_id: id.toString(),
+            user_id: userId.toString(),
+            message: content,
+            context: recentMessages
+          },
+          {
+            headers: {
+              'x-api-key': hexCoreApiKey,
+              'Content-Type': 'application/json'
+            },
+            timeout: 30000
+          }
         );
 
-        if (aiResult && aiResult.message) {
+        if (aiResult.data && aiResult.data.success && aiResult.data.message) {
           // Add AI message to chat
           const aiMessage = groupChat.addMessage(
             userId, // Using userId for now, could be a system user
-            aiResult.message,
+            aiResult.data.message,
             'ai',
-            { sessionId: aiResult.sessionId }
+            { source: 'hex-core' }
           );
           await groupChat.save();
           
           await groupChat.populate('messages.userId', 'name email');
           aiResponse = groupChat.messages[groupChat.messages.length - 1];
+
+          // Emit real-time event for AI response (pulled from DB)
+          if (io) {
+            io.to(`groupchat_${id}`).emit('new_group_message', {
+              groupId: id,
+              message: {
+                _id: aiResponse._id,
+                userId: {
+                  _id: aiResponse.userId._id,
+                  name: aiResponse.userId.name,
+                  email: aiResponse.userId.email
+                },
+                content: aiResponse.content,
+                type: aiResponse.type,
+                metadata: aiResponse.metadata,
+                timestamp: aiResponse.timestamp,
+                edited: aiResponse.edited,
+                editedAt: aiResponse.editedAt
+              },
+              timestamp: new Date().toISOString()
+            });
+          }
         }
       } catch (aiError) {
-        logger.warn('AI response failed:', aiError);
+        logger.warn('AI response from hex-core failed:', { error: aiError.message });
         // Don't fail the request if AI fails
       }
     }
