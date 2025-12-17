@@ -228,10 +228,10 @@ dev_setup() {
     cd server && npm install && cd ..
     
     log_info "Installing client dependencies..."
-    cd client && npm install && cd ..
+    cd frontend && npm install && cd ..
     
     log_info "Installing Python dependencies..."
-    cd python_backend && pip install -r requirements.txt && cd ..
+    cd hex-core && pip install -r requirements.txt && cd ..
     
     log_success "Development environment setup completed!"
 }

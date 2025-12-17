@@ -40,8 +40,8 @@ def save_records_jsonl(records: List[Dict[str, Any]], out_path: str):
 
 
 def main():
-    dataset_path = os.getenv('TRAIN_DATASET', 'python_backend/train/sample_dataset.jsonl')
-    output_jsonl = os.getenv('TRAIN_OUT', 'python_backend/train/ft_records.jsonl')
+    dataset_path = os.getenv('TRAIN_DATASET', 'hex-core/train/sample_dataset.jsonl')
+    output_jsonl = os.getenv('TRAIN_OUT', 'hex-core/train/ft_records.jsonl')
 
     examples = load_dataset(dataset_path)
     formatted = to_openai_format(examples)

@@ -104,15 +104,15 @@ install_test_deps() {
     fi
     
     # Install client test dependencies
-    if [ -f "client/package.json" ]; then
-        cd client
+    if [ -f "frontend/package.json" ]; then
+        cd frontend
         npm install --silent
         cd ..
     fi
     
     # Install Python test dependencies
-    if [ -f "python_backend/requirements.txt" ]; then
-        cd python_backend
+    if [ -f "hex-core/requirements.txt" ]; then
+        cd hex-core
         pip install -r requirements.txt --quiet
         cd ..
     fi
@@ -147,8 +147,8 @@ test_server() {
 test_python_backend() {
     log_info "Testing Python backend..."
     
-    if [ -f "python_backend/requirements.txt" ]; then
-        run_test "Python Unit Tests" "python -m pytest tests/ -v" "python_backend"
+    if [ -f "hex-core/requirements.txt" ]; then
+        run_test "Python Unit Tests" "python -m pytest tests/ -v" "hex-core"
         
         # Run Python linting
         if command -v flake8 &> /dev/null; then
@@ -176,8 +176,8 @@ test_python_backend() {
 test_client() {
     log_info "Testing React client..."
     
-    if [ -f "client/package.json" ]; then
-        run_test "Client Unit Tests" "npm test -- --run" "client"
+    if [ -f "frontend/package.json" ]; then
+        run_test "Client Unit Tests" "npm test -- --run" "frontend"
         
         # Run client linting
         if npm run lint --silent 2>/dev/null; then
@@ -250,8 +250,8 @@ test_security() {
         cd ..
     fi
     
-    if [ -f "client/package.json" ]; then
-        cd client
+    if [ -f "frontend/package.json" ]; then
+        cd frontend
         if npm audit --audit-level=moderate; then
             log_success "Client security audit passed"
         else

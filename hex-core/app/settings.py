@@ -21,6 +21,16 @@ class Settings(BaseSettings):
     REDIS_PASSWORD: Optional[str] = None
     REDIS_DB: int = 0
     
+    # MongoDB Configuration
+    MONGO_HOST: str = "localhost"
+    MONGO_PORT: int = 27017
+    MONGO_DB: str = "tripblip_mag"
+    MONGO_USER: Optional[str] = None
+    MONGO_PASSWORD: Optional[str] = None
+    
+    # Encryption Configuration
+    ENCRYPTION_KEY: Optional[str] = None
+    
     # Performance Configuration
     MAX_CONCURRENT_REQUESTS: int = 10
     REQUEST_TIMEOUT: int = 30

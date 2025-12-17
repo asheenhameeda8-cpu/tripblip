@@ -45,13 +45,13 @@ install_deps() {
     
     # Client dependencies
     log_info "Installing client dependencies..."
-    cd client
+    cd frontend
     npm install
     cd ..
     
     # Python dependencies
     log_info "Installing Python dependencies..."
-    cd python_backend
+    cd hex-core
     pip install -r requirements.txt
     cd ..
     
@@ -70,13 +70,13 @@ run_tests() {
     
     # Python backend tests
     log_info "Running Python backend tests..."
-    cd python_backend
+    cd hex-core
     python -m pytest tests/ -v
     cd ..
     
     # Client tests
     log_info "Running client tests..."
-    cd client
+    cd frontend
     npm test
     cd ..
     
@@ -95,7 +95,7 @@ lint_all() {
     
     # Client linting
     log_info "Linting client code..."
-    cd client
+    cd frontend
     npm run lint || true
     cd ..
     
@@ -114,13 +114,13 @@ format_all() {
     
     # Client formatting
     log_info "Formatting client code..."
-    cd client
+    cd frontend
     npx prettier --write "**/*.{js,jsx,json,css}" || true
     cd ..
     
     # Python formatting
     log_info "Formatting Python code..."
-    cd python_backend
+    cd hex-core
     python -m black . || true
     python -m isort . || true
     cd ..
@@ -140,7 +140,7 @@ generate_docs() {
     
     # Python API docs
     log_info "Generating Python API docs..."
-    cd python_backend
+    cd hex-core
     python -m pydoc -w app || true
     cd ..
     
@@ -176,15 +176,15 @@ clean_build() {
     # Remove node_modules
     rm -rf node_modules
     rm -rf server/node_modules
-    rm -rf client/node_modules
+    rm -rf frontend/node_modules
     
     # Remove build directories
-    rm -rf client/dist
+    rm -rf frontend/dist
     rm -rf server/dist
     
     # Remove Python cache
-    find python_backend -name "__pycache__" -type d -exec rm -rf {} + || true
-    find python_backend -name "*.pyc" -type f -delete || true
+    find hex-core -name "__pycache__" -type d -exec rm -rf {} + || true
+    find hex-core -name "*.pyc" -type f -delete || true
     
     # Remove logs
     rm -rf logs/*
@@ -204,13 +204,13 @@ security_audit() {
     npm audit || true
     cd ..
     
-    cd client
+    cd frontend
     npm audit || true
     cd ..
     
     # Python security audit
     log_info "Auditing Python dependencies..."
-    cd python_backend
+    cd hex-core
     pip-audit || true
     cd ..
     
@@ -232,7 +232,7 @@ performance_analysis() {
     
     # Python performance
     log_info "Analyzing Python performance..."
-    cd python_backend
+    cd hex-core
     python -m cProfile -o profile.prof app/main.py || true
     cd ..
     
@@ -280,7 +280,7 @@ backup_config() {
     
     # Copy configuration files
     cp -r server/config "$backup_dir/" || true
-    cp -r python_backend/app/settings.py "$backup_dir/" || true
+    cp -r hex-core/app/settings.py "$backup_dir/" || true
     cp docker-compose.yml "$backup_dir/"
     cp .env "$backup_dir/" || true
     cp env.example "$backup_dir/" || true
@@ -313,7 +313,7 @@ restore_config() {
     
     # Restore files
     cp -r "$backup_dir/config" server/ || true
-    cp "$backup_dir/settings.py" python_backend/app/ || true
+    cp "$backup_dir/settings.py" hex-core/app/ || true
     cp "$backup_dir/docker-compose.yml" . || true
     cp "$backup_dir/.env" . || true
     
@@ -335,13 +335,13 @@ dev_server() {
     cd ..
     
     log_info "Starting Python agent..."
-    cd python_backend
+    cd hex-core
     python -m uvicorn app.main:app --reload --port 8000 &
     PYTHON_PID=$!
     cd ..
     
     log_info "Starting frontend..."
-    cd client
+    cd frontend
     npm run dev &
     CLIENT_PID=$!
     cd ..

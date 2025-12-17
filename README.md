@@ -245,10 +245,10 @@ The application is designed to be cloud-native and can be deployed on:
    - Update controllers in `server/controllers/`
 
 2. **Frontend Feature**
-   - Create components in `client/src/components/`
-   - Add pages in `client/src/pages/`
-   - Update API layer in `client/src/api/`
-   - Add routing to `client/src/App.jsx`
+   - Create components in `frontend/src/components/`
+   - Add pages in `frontend/src/pages/`
+   - Update API layer in `frontend/src/api/`
+   - Add routing to `frontend/src/App.jsx`
 
 ### Code Style
 

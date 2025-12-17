@@ -102,7 +102,7 @@ services:
   # Python Agent API
   pyagent:
     build:
-      context: ./python_backend
+      context: ./hex-core
       dockerfile: Dockerfile
     container_name: tripblip-pyagent-dev
     restart: unless-stopped
@@ -122,7 +122,7 @@ services:
   # Frontend with Vite HMR
   frontend-dev:
     build:
-      context: ./client
+      context: ./frontend
       dockerfile: Dockerfile.dev
     container_name: tripblip-frontend-dev
     restart: unless-stopped
@@ -136,7 +136,7 @@ services:
       WATCHPACK_POLLING: true    # Additional polling for better file watching
     volumes:
       # Mount source code for real-time updates
-      - ./client:/app
+      - ./frontend:/app
       - /app/node_modules  # Prevent node_modules from being overwritten
     depends_on:
       - backend

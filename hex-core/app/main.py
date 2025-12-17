@@ -2,6 +2,8 @@ from fastapi import FastAPI, Request, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from .routes.agent import router as agent_router
+from .routes.health import router as health_router
+from .routes.session import router as session_router
 from .settings import settings
 from .logging_config import get_logger, RequestLogger, ErrorLogger
 import time
@@ -27,7 +29,7 @@ ERROR_COUNTER = Counter("pyagent_errors_total", "Total errors", ["error_type", "
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """Application lifespan manager for startup/shutdown events."""
     # Startup
-    logger.info("Starting Python Agent API", version="0.1.0")
+    logger.info("Starting hex-core API", version="1.0.0")
     
     # Validate required settings
     if not settings.OPENAI_API_KEY:
@@ -36,12 +38,13 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     yield
     
     # Shutdown
-    logger.info("Shutting down Python Agent API")
+    logger.info("Shutting down hex-core API")
 
 
 app = FastAPI(
-    title="tripblip Python Agent API", 
-    version="0.1.0",
+    title="hex-core API", 
+    version="1.0.0",
+    description="Hex-core backend service for tripblip",
     lifespan=lifespan
 )
 
@@ -148,8 +151,8 @@ def metrics():
 def root():
     """Root endpoint with API information."""
     return {
-        "message": "tripblip Python Agent API",
-        "version": "0.1.0",
+        "message": "hex-core API",
+        "version": "1.0.0",
         "docs": "/docs",
         "health": "/health",
         "metrics": "/metrics"
@@ -158,6 +161,8 @@ def root():
 
 # Include routers
 app.include_router(agent_router, prefix="/agent", tags=["agent"])
+app.include_router(health_router, tags=["health"])
+app.include_router(session_router, prefix="/api", tags=["sessions"])
 
 
 if __name__ == "__main__":

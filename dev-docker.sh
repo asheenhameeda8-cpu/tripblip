@@ -66,7 +66,7 @@ build_dev() {
     echo "  Redis:         localhost:6379"
     echo ""
     print_status "To view logs: docker-compose -f docker-compose.dev.yml logs -f frontend-dev"
-    print_status "HMR should work automatically - edit files in ./client and see instant updates!"
+    print_status "HMR should work automatically - edit files in ./frontend and see instant updates!"
 }
 
 # Start development environment
@@ -90,7 +90,7 @@ start_dev() {
     echo "  Redis:         localhost:6379"
     echo ""
     print_status "To view logs: docker-compose -f docker-compose.dev.yml logs -f frontend-dev"
-    print_status "HMR should work automatically - edit files in ./client and see instant updates!"
+    print_status "HMR should work automatically - edit files in ./frontend and see instant updates!"
 }
 
 # Stop development environment

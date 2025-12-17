@@ -22,7 +22,7 @@
     "preview": "vite preview",
     "test": "npm run test:node && npm run test:python",
     "test:node": "cd server && npm test",
-    "test:python": "cd python_backend && pip install -q -r requirements.txt && pytest -q",
+    "test:python": "cd hex-core && pip install -q -r requirements.txt && pytest -q",
     "start:all": "docker-compose up -d",
     "rebuild:all": "docker-compose build --no-cache && docker-compose up -d",
     "stop:all": "docker-compose down",
@@ -33,7 +33,7 @@
     "dev": "node dev-start.js",
     "dev:concurrent": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
     "dev:fast": "cd client && npm run dev:fast",
-    "setup": "npm install && cd server && npm install && cd ../client && npm install",
+    "setup": "npm install && cd server && npm install && cd ../frontend && npm install",
     "docker:build": "docker-compose build",
     "docker:up": "docker-compose up -d",
     "docker:down": "docker-compose down"

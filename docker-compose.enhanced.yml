@@ -130,7 +130,7 @@ services:
   # Python Agent API
   pyagent:
     build:
-      context: ./python_backend
+      context: ./hex-core
       dockerfile: Dockerfile
       args:
         PYTHON_ENV: ${NODE_ENV:-development}
@@ -168,7 +168,7 @@ services:
   # Frontend
   frontend:
     build:
-      context: ./client
+      context: ./frontend
       dockerfile: Dockerfile
       args:
         VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api}

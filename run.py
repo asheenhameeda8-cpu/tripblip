@@ -6,7 +6,7 @@ import json
 import utils_docker
 NETWORK_NAME = "jaxk"
 current_dir = os.path.dirname(os.path.abspath(__file__))
-webapp_dir = os.path.join(current_dir, "client")
+webapp_dir = os.path.join(current_dir, "frontend")
 
 print("Making sure the Docker network is up")
 utils_docker.ensure_network(NETWORK_NAME)
