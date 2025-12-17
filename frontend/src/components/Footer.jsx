@@ -53,7 +53,7 @@ const Footer = () => {
           {/* Brand */}
           <motion.div variants={itemVariants} className="col-md-6">
             <div className="flex items-center space-x-3 mb-6">
-              <MapIcon className="w-10 h-10 text-purple-400" />
+              <MapIcon className="w-3 h-3 text-purple-400" />
               <div>
                 <span className="text-2xl font-bold gradient-text">tripblip</span>
               </div>
@@ -69,14 +69,14 @@ const Footer = () => {
                 <motion.a
                   key={social.label}
                   href={social.href}
-                  className="w-10 h-10 glass rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300 group"
+                  className="w-6 h-6 glass rounded flex items-center justify-center hover:scale-110 transition-all duration-300 group"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <social.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors" />
+                  <social.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors" />
                 </motion.a>
               ))}
             </div>
@@ -103,7 +103,7 @@ const Footer = () => {
                     to={link.to} 
                     className="flex items-center space-x-2 text-gray-200 hover:text-white transition-colors duration-300 group"
                   >
-                    <link.Icon className="w-4 h-4 text-gray-400 group-hover:text-purple-300 transition-colors" />
+                    <link.Icon className="w-2.5 h-2.5 text-gray-400 group-hover:text-purple-300 transition-colors" />
                     <span className="font-medium">{link.label}</span>
                   </Link>
                 </motion.li>
@@ -132,7 +132,7 @@ const Footer = () => {
                     href={item.href} 
                     className="flex items-center space-x-2 text-gray-200 hover:text-white transition-colors duration-300 group"
                   >
-                    <item.Icon className="w-4 h-4 text-gray-400 group-hover:text-green-300 transition-colors" />
+                    <item.Icon className="w-2.5 h-2.5 text-gray-400 group-hover:text-green-300 transition-colors" />
                     <span className="font-medium">{item.label}</span>
                   </a>
                 </motion.li>
@@ -164,7 +164,7 @@ const Footer = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <EnvelopeIcon className="w-5 h-5 mr-2" />
+                <EnvelopeIcon className="w-3 h-3 mr-2" />
                 Subscribe
               </motion.button>
             </div>

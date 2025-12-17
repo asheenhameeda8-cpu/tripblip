@@ -137,13 +137,40 @@ export const SocketProvider = ({ children }) => {
     }
   };
 
+  const joinGroupChat = (groupId) => {
+    if (socket && connected) {
+      socket.emit('join_group_chat', groupId);
+    }
+  };
+
+  const leaveGroupChat = (groupId) => {
+    if (socket && connected) {
+      socket.emit('leave_group_chat', groupId);
+    }
+  };
+
+  const sendGroupChatMessage = (groupId, userId, message, type = 'text', metadata = {}) => {
+    if (socket && connected) {
+      socket.emit('group_chat_message', {
+        groupId,
+        userId,
+        message,
+        type,
+        metadata
+      });
+    }
+  };
+
   const value = {
     socket,
     connected,
     joinAdventureRoom,
     leaveAdventureRoom,
     joinEventRoom,
-    leaveEventRoom
+    leaveEventRoom,
+    joinGroupChat,
+    leaveGroupChat,
+    sendGroupChatMessage
   };
 
   return (

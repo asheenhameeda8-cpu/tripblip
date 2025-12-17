@@ -157,7 +157,7 @@ const Dashboard = () => {
               className="bg-white rounded-xl shadow-lg p-4"
             >
               <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-                <RocketLaunchIcon className="w-6 h-6" />
+                <RocketLaunchIcon className="w-3 h-3" />
                 Quick Actions
               </h2>
               <div className="row g-3">
@@ -166,7 +166,7 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <SparklesIcon className="w-8 h-8" />
+                    <SparklesIcon className="w-3 h-3" />
                     <div>
                       <h3 className="text-lg font-semibold">Plan Day Trip</h3>
                       <p className="text-blue-100">Create a personalized itinerary</p>
@@ -179,7 +179,7 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <CalendarIcon className="w-8 h-8" />
+                    <CalendarIcon className="w-3 h-3" />
                     <div>
                       <h3 className="text-lg font-semibold">Browse Events</h3>
                       <p className="text-purple-100">Discover local events and meetups</p>
@@ -192,7 +192,7 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-green-500 to-green-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <UserGroupIcon className="w-8 h-8" />
+                    <UserGroupIcon className="w-3 h-3" />
                     <div>
                       <h3 className="text-lg font-semibold">Connect</h3>
                       <p className="text-green-100">Find and invite friends</p>
@@ -205,7 +205,7 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <MapIcon className="w-8 h-8" />
+                    <MapIcon className="w-3 h-3" />
                     <div>
                       <h3 className="text-lg font-semibold">My Trips</h3>
                       <p className="text-orange-100">View your trip history</p>
@@ -308,7 +308,7 @@ const Dashboard = () => {
                 className="bg-white rounded-xl shadow-lg p-4"
               >
                 <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <ChartBarIcon className="w-5 h-5" />
+                  <ChartBarIcon className="w-3 h-3" />
                   Your Stats
                 </h2>
                 <div className="space-y-4">
@@ -381,7 +381,7 @@ const Dashboard = () => {
               className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-4 border border-yellow-200"
             >
               <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                <LightBulbIcon className="w-5 h-5" />
+                <LightBulbIcon className="w-3 h-3" />
                 Pro Tip
               </h2>
               <p className="text-gray-700 text-sm">

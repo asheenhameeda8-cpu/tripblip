@@ -16,7 +16,8 @@ import {
   CpuChipIcon,
   ArrowRightOnRectangleIcon,
   KeyIcon,
-  RocketLaunchIcon
+  RocketLaunchIcon,
+  ChatBubbleLeftRightIcon
 } from '@heroicons/react/24/outline';
 
 const Navbar = () => {
@@ -80,11 +81,8 @@ const Navbar = () => {
       variants={navVariants}
       initial="hidden"
       animate="visible"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'glass-dark backdrop-blur-xl' 
-          : 'bg-transparent'
-      }`}
+      className={scrolled ? 'glass-dark' : ''}
+      style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, transition: 'all 0.3s', backdropFilter: scrolled ? 'blur(12px)' : 'none' }}
     >
       <div className="container px-4">
         <div className="d-flex justify-content-between align-items-center" style={{ height: '5rem' }}>
@@ -93,23 +91,23 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Link to="/" className="flex items-center space-x-4 group">
+            <Link to="/" className="d-flex align-items-center" style={{ gap: '0.75rem' }}>
               <motion.div
-                className="relative flex items-center justify-center w-12 h-12 mt-1"
+                className="position-relative d-flex align-items-center justify-content-center"
+                style={{ width: '40px', height: '40px' }}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
               >
                 <img 
                   src={logoIcon} 
                   alt="TripBlip Logo" 
-                  className="w-10 h-10 object-contain filter drop-shadow-lg group-hover:drop-shadow-xl transition-all duration-300"
+                  style={{ width: '40px', height: '40px', objectFit: 'contain', filter: 'drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1))', transition: 'all 0.3s' }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full opacity-20 group-hover:opacity-30 transition-opacity duration-300"></div>
+                <div className="position-absolute rounded-full" style={{ top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(to right, #8b5cf6, #ec4899)', opacity: 0.2, transition: 'opacity 0.3s' }}></div>
               </motion.div>
-              <div className="group-hover:translate-x-1 transition-transform duration-300">
-                <span className="text-3xl font-bold gradient-text tracking-wide">tripblip</span>
-                <br />
-                <span className="text-lg gradient-text-secondary font-semibold tracking-widest">MAG 2.0</span>
+              <div className="d-flex align-items-center" style={{ gap: '0.5rem', transition: 'transform 0.3s' }}>
+                <span className="text-2xl font-bold gradient-text tracking-wide">tripblip</span>
+                <span className="text-sm gradient-text-secondary font-semibold tracking-widest">MAG 2.0</span>
               </div>
             </Link>
           </motion.div>
@@ -121,6 +119,7 @@ const Navbar = () => {
                 {[
                   { to: '/dashboard', label: 'Dashboard', Icon: HomeIcon },
                   { to: '/adventure/generate', label: 'Plan Trip', Icon: SparklesIcon },
+                  { to: '/group-chats', label: 'Group Chats', Icon: ChatBubbleLeftRightIcon },
                   { to: '/inventory', label: 'Inventory', Icon: BriefcaseIcon },
                   { to: '/events', label: 'Events', Icon: CalendarIcon },
                   { to: '/friends', label: 'Friends', Icon: UserGroupIcon },
@@ -136,7 +135,7 @@ const Navbar = () => {
                       to={item.to}
                       className="flex items-center space-x-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 group"
                     >
-                      <item.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
+                      <item.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors duration-300" />
                       <span className="font-semibold text-lg text-white group-hover:text-purple-300 transition-colors duration-300">
                         {item.label}
                       </span>
@@ -196,7 +195,7 @@ const Navbar = () => {
                           to={item.to}
                           className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group"
                         >
-                          <item.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
+                          <item.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors duration-300" />
                           <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
                             {item.label}
                           </span>
@@ -207,7 +206,7 @@ const Navbar = () => {
                         onClick={handleLogout}
                         className="flex items-center space-x-3 px-4 py-3 w-full text-left hover:bg-red-500/20 transition-colors duration-200 group"
                       >
-                        <ArrowRightOnRectangleIcon className="w-5 h-5 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
+                        <ArrowRightOnRectangleIcon className="w-3 h-3 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
                         <span className="text-red-400 group-hover:text-red-300 transition-colors duration-300 font-semibold text-lg">
                           Sign Out
                         </span>
@@ -224,7 +223,7 @@ const Navbar = () => {
                   to="/login"
                   className="flex items-center px-8 py-3 rounded-lg hover:bg-white/10 transition-all duration-300 font-bold text-lg text-white hover:text-purple-300 no-underline"
                 >
-                  <KeyIcon className="w-5 h-5 mr-2" />
+                  <KeyIcon className="w-3 h-3 mr-2" />
                   Sign In
                 </Link>
                 <Link
@@ -308,7 +307,7 @@ const Navbar = () => {
                           className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group"
                           onClick={() => setIsMenuOpen(false)}
                         >
-                          <item.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
+                          <item.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors duration-300" />
                           <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
                             {item.label}
                           </span>
@@ -324,7 +323,7 @@ const Navbar = () => {
                       }}
                       className="flex items-center space-x-3 px-4 py-3 w-full text-left hover:bg-red-500/20 transition-colors duration-200 group"
                     >
-                      <ArrowRightOnRectangleIcon className="w-5 h-5 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
+                      <ArrowRightOnRectangleIcon className="w-4 h-4 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
                       <span className="text-red-400 group-hover:text-red-300 transition-colors duration-300 font-semibold text-lg">
                         Sign Out
                       </span>
@@ -337,7 +336,7 @@ const Navbar = () => {
                       className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group no-underline"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      <KeyIcon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
+                      <KeyIcon className="w-4 h-4 text-white group-hover:text-purple-300 transition-colors duration-300" />
                       <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
                         Sign In
                       </span>

@@ -30,6 +30,7 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const externalRoutes = require('./routes/externalRoutes');
 const logsRoutes = require('./routes/logsRoutes');
 const gamificationRoutes = require('./routes/gamificationRoutes');
+const groupChatRoutes = require('./routes/groupChatRoutes');
 
 // Import middleware
 const authenticateJWT = require('./middleware/authenticateJWT');
@@ -259,6 +260,31 @@ io.on('connection', (socket) => {
       timestamp: new Date().toISOString()
     });
   });
+
+  // Group chat handlers
+  socket.on('join_group_chat', (groupId) => {
+    socket.join(`groupchat_${groupId}`);
+    logger.info(`User joined group chat: ${groupId}`);
+    socket.emit('group_chat_joined', { groupId, room: `groupchat_${groupId}` });
+  });
+
+  socket.on('leave_group_chat', (groupId) => {
+    socket.leave(`groupchat_${groupId}`);
+    logger.info(`User left group chat: ${groupId}`);
+  });
+
+  socket.on('group_chat_message', (data) => {
+    const { groupId, userId, message, type, metadata } = data;
+    // Broadcast to all members of the group chat
+    io.to(`groupchat_${groupId}`).emit('new_group_message', {
+      groupId,
+      userId,
+      message,
+      type: type || 'text',
+      metadata,
+      timestamp: new Date().toISOString()
+    });
+  });
   
   // Event updates
   socket.on('join_event_room', (eventId) => {
@@ -321,6 +347,7 @@ app.use('/api/external', externalRoutes);
 app.use('/api/agent', authenticateJWT, agentRoutes);
 app.use('/api/gamification', gamificationRoutes);
 app.use('/api/logs', logsRoutes);
+app.use('/api/group-chats', authenticateJWT, groupChatRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

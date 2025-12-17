@@ -16,7 +16,7 @@ import {
   ExclamationTriangleIcon,
   MusicalNoteIcon,
   PaintBrushIcon,
-  LeafIcon,
+  SunIcon,
   BuildingOfficeIcon,
   ShoppingBagIcon,
   FilmIcon,
@@ -204,7 +204,7 @@ const AdventureGenerator = () => {
               ) : interest === 'art' ? (
                 <PaintBrushIcon className="w-8 h-8 text-pink-600" />
               ) : interest === 'nature' ? (
-                <LeafIcon className="w-8 h-8 text-green-600" />
+                <SunIcon className="w-8 h-8 text-green-600" />
               ) : interest === 'nightlife' ? (
                 <BuildingOfficeIcon className="w-8 h-8 text-indigo-600" />
               ) : interest === 'culture' ? (
@@ -357,7 +357,7 @@ const AdventureGenerator = () => {
 
       <div className="grid md:grid-cols-3 gap-4">
         {[
-          { value: 'beginner', label: 'Relaxed', Icon: LeafIcon, desc: 'Easy and laid back' },
+          { value: 'beginner', label: 'Relaxed', Icon: SunIcon, desc: 'Easy and laid back' },
           { value: 'intermediate', label: 'Moderate', Icon: RocketLaunchIcon, desc: 'Moderate activity' },
           { value: 'advanced', label: 'Active', Icon: BoltIcon, desc: 'Full day adventure' }
         ].map((option) => (

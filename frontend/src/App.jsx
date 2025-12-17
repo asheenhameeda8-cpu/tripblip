@@ -30,6 +30,8 @@ import Notifications from './pages/Notifications';
 import AgentChat from './pages/AgentChat';
 import PythonTools from './pages/PythonTools';
 import UserInventory from './pages/UserInventory';
+import GroupChat from './pages/GroupChat';
+import GroupChats from './pages/GroupChats';
 
 
 
@@ -59,19 +61,18 @@ function App() {
         <AuthProvider>
           <SocketProvider>
             <AdventureProvider>
-                <div className="min-h-screen relative overflow-hidden bg-gray-900">
+                <div style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden', background: 'var(--gray-900)' }}>
                   {/* Animated Background Layer */}
-                  <div className="fixed inset-0 animated-bg opacity-30" />
+                  <div className="fixed animated-bg" style={{ top: 0, left: 0, right: 0, bottom: 0, opacity: 0.3 }} />
                   {/* Subtle pattern overlay */}
-                  <div className="fixed inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%239C92AC%22 fill-opacity=%220.05%22%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-10" />
+                  <div className="fixed" style={{ top: 0, left: 0, right: 0, bottom: 0, backgroundImage: "url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%239C92AC%22 fill-opacity=%220.05%22%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')", opacity: 0.1 }} />
                   {/* Gradient Orbs */}
-                  <div className="fixed top-[-4rem] left-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-2xl opacity-20 animate-pulse" />
-                  <div className="fixed top-[10%] right-1/5 w-96 h-96 bg-emerald-500 rounded-full mix-blend-multiply filter blur-2xl opacity-20 animate-pulse" style={{ animationDelay: '2s' }} />
-                  <div className="fixed bottom-[-4rem] left-1/2 w-96 h-96 bg-fuchsia-500 rounded-full mix-blend-multiply filter blur-2xl opacity-20 animate-pulse" style={{ animationDelay: '4s' }} />
+                  <div className="fixed rounded-full" style={{ top: '-4rem', left: '25%', width: '24rem', height: '24rem', background: '#a855f7', mixBlendMode: 'multiply', filter: 'blur(80px)', opacity: 0.2, animation: 'pulse 3s ease-in-out infinite' }} />
+                  <div className="fixed rounded-full" style={{ top: '10%', right: '20%', width: '24rem', height: '24rem', background: '#10b981', mixBlendMode: 'multiply', filter: 'blur(80px)', opacity: 0.2, animation: 'pulse 3s ease-in-out infinite', animationDelay: '2s' }} />
+                  <div className="fixed rounded-full" style={{ bottom: '-4rem', left: '50%', width: '24rem', height: '24rem', background: '#d946ef', mixBlendMode: 'multiply', filter: 'blur(80px)', opacity: 0.2, animation: 'pulse 3s ease-in-out infinite', animationDelay: '4s' }} />
                   
                   <Navbar />
-                  <main className={`${isAuthRoute ? 'pt-0 pb-0' : 'pt-20 pb-20'} relative z-10`}>
-                    <div className="site-container">
+                  <main className={`${isAuthRoute ? 'pt-0 pb-0' : ''}`} style={{ position: 'relative', zIndex: 10, paddingTop: isAuthRoute ? 0 : '5rem', paddingBottom: isAuthRoute ? 0 : '5rem' }}>
                       <Routes>
                     {/* Public Routes */}
                     <Route path="/" element={<Home />} />
@@ -150,8 +151,17 @@ function App() {
                         <UserInventory />
                       </ProtectedRoute>
                     } />
+                    <Route path="/group-chats" element={
+                      <ProtectedRoute>
+                        <GroupChats />
+                      </ProtectedRoute>
+                    } />
+                    <Route path="/group-chats/:id" element={
+                      <ProtectedRoute>
+                        <GroupChat />
+                      </ProtectedRoute>
+                    } />
                       </Routes>
-                    </div>
                 </main>
                 <Footer />
                 <Toaster
