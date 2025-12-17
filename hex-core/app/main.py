@@ -7,6 +7,7 @@ from .routes.session import router as session_router
 from .routes.adventure import router as adventure_router
 from .routes.gamification import router as gamification_router
 from .routes.social import router as social_router
+from .routes.group_chat import router as group_chat_router
 from .settings import settings
 from .logging_config import get_logger, RequestLogger, ErrorLogger
 import time
@@ -38,10 +39,30 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     if not settings.OPENAI_API_KEY:
         logger.warning("OPENAI_API_KEY not configured - AI features will be disabled")
     
+    # Initialize services
+    try:
+        from .core.ai_service import ai_service
+        from .services.group_chat_assistant import group_chat_assistant
+        from .services.rag_indexer import rag_indexer
+        
+        ai_service.initialize()
+        await group_chat_assistant.initialize()
+        await rag_indexer.initialize()
+        
+        logger.info("All services initialized successfully")
+    except Exception as e:
+        logger.error("Error initializing services", error=str(e))
+        # Continue startup even if some services fail
+    
     yield
     
     # Shutdown
     logger.info("Shutting down hex-core API")
+    
+    # Cleanup services
+    from .services.database_service import DatabaseService
+    db_service = DatabaseService()
+    await db_service.disconnect()
 
 
 app = FastAPI(
@@ -169,6 +190,7 @@ app.include_router(session_router, prefix="/api", tags=["sessions"])
 app.include_router(adventure_router, prefix="/api/adventures", tags=["adventures"])
 app.include_router(gamification_router, prefix="/api/gamification", tags=["gamification"])
 app.include_router(social_router, prefix="/api/social", tags=["social"])
+app.include_router(group_chat_router, prefix="/api/group-chat", tags=["group-chat"])
 
 
 if __name__ == "__main__":
