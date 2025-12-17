@@ -61,18 +61,8 @@ function App() {
         <AuthProvider>
           <SocketProvider>
             <AdventureProvider>
-                <div style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden', background: 'var(--gray-900)' }}>
-                  {/* Animated Background Layer */}
-                  <div className="fixed animated-bg" style={{ top: 0, left: 0, right: 0, bottom: 0, opacity: 0.3 }} />
-                  {/* Subtle pattern overlay */}
-                  <div className="fixed" style={{ top: 0, left: 0, right: 0, bottom: 0, backgroundImage: "url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%239C92AC%22 fill-opacity=%220.05%22%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')", opacity: 0.1 }} />
-                  {/* Gradient Orbs */}
-                  <div className="fixed rounded-full" style={{ top: '-4rem', left: '25%', width: '24rem', height: '24rem', background: '#a855f7', mixBlendMode: 'multiply', filter: 'blur(80px)', opacity: 0.2, animation: 'pulse 3s ease-in-out infinite' }} />
-                  <div className="fixed rounded-full" style={{ top: '10%', right: '20%', width: '24rem', height: '24rem', background: '#10b981', mixBlendMode: 'multiply', filter: 'blur(80px)', opacity: 0.2, animation: 'pulse 3s ease-in-out infinite', animationDelay: '2s' }} />
-                  <div className="fixed rounded-full" style={{ bottom: '-4rem', left: '50%', width: '24rem', height: '24rem', background: '#d946ef', mixBlendMode: 'multiply', filter: 'blur(80px)', opacity: 0.2, animation: 'pulse 3s ease-in-out infinite', animationDelay: '4s' }} />
-                  
-                  <Navbar />
-                  <main className={`${isAuthRoute ? 'pt-0 pb-0' : ''}`} style={{ position: 'relative', zIndex: 10, paddingTop: isAuthRoute ? 0 : '5rem', paddingBottom: isAuthRoute ? 0 : '5rem' }}>
+              <Navbar />
+              <main className="main-content" style={{ position: 'relative', zIndex: 10, padding: 0, paddingTop: 0, paddingBottom: isAuthRoute ? 0 : '5rem', margin: 0, marginTop: 0, top: 0 }}>
                       <Routes>
                     {/* Public Routes */}
                     <Route path="/" element={<Home />} />
@@ -192,7 +182,6 @@ function App() {
                   }}
                 />
                 <HMRStatus />
-              </div>
           </AdventureProvider>
         </SocketProvider>
       </AuthProvider>

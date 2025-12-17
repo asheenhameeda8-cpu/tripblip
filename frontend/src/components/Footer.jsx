@@ -53,14 +53,16 @@ const Footer = () => {
           {/* Brand */}
           <motion.div variants={itemVariants} className="col-md-6">
             <div className="flex items-center space-x-3 mb-6">
-              <MapIcon className="w-3 h-3 text-purple-400" />
+              <span style={{ display: 'inline-flex', width: '12px', height: '12px', flexShrink: 0, overflow: 'hidden' }}>
+                <MapIcon style={{ width: '12px', height: '12px', minWidth: '12px', minHeight: '12px', maxWidth: '12px', maxHeight: '12px', color: '#a78bfa' }} />
+              </span>
               <div>
                 <span className="text-2xl font-bold gradient-text">tripblip</span>
               </div>
             </div>
             <p className="text-gray-200 mb-6 leading-relaxed max-w-md">
-              Plan local day trips with friends. Get personalized itineraries, 
-              real-time cost estimates, and seamless coordination for your perfect day out.
+              Plan night outs, lunch with friends on busy schedules, and find affordable options for your whole group's budget. 
+              Get AI-powered personalized itineraries, real-time cost estimates, and seamless coordination for your perfect time together.
             </p>
             <div className="flex space-x-4">
               {[
@@ -76,7 +78,9 @@ const Footer = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <social.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors" />
+                  <span style={{ display: 'inline-flex', width: '12px', height: '12px', flexShrink: 0, overflow: 'hidden' }}>
+                    <social.Icon style={{ width: '12px', height: '12px', minWidth: '12px', minHeight: '12px', maxWidth: '12px', maxHeight: '12px', color: 'white' }} />
+                  </span>
                 </motion.a>
               ))}
             </div>
@@ -103,7 +107,9 @@ const Footer = () => {
                     to={link.to} 
                     className="flex items-center space-x-2 text-gray-200 hover:text-white transition-colors duration-300 group"
                   >
-                    <link.Icon className="w-2.5 h-2.5 text-gray-400 group-hover:text-purple-300 transition-colors" />
+                    <span style={{ display: 'inline-flex', width: '10px', height: '10px', flexShrink: 0, overflow: 'hidden', marginRight: '8px' }}>
+                      <link.Icon style={{ width: '10px', height: '10px', minWidth: '10px', minHeight: '10px', maxWidth: '10px', maxHeight: '10px', color: '#9ca3af' }} />
+                    </span>
                     <span className="font-medium">{link.label}</span>
                   </Link>
                 </motion.li>
@@ -132,7 +138,9 @@ const Footer = () => {
                     href={item.href} 
                     className="flex items-center space-x-2 text-gray-200 hover:text-white transition-colors duration-300 group"
                   >
-                    <item.Icon className="w-2.5 h-2.5 text-gray-400 group-hover:text-green-300 transition-colors" />
+                    <span style={{ display: 'inline-flex', width: '10px', height: '10px', flexShrink: 0, overflow: 'hidden', marginRight: '8px' }}>
+                      <item.Icon style={{ width: '10px', height: '10px', minWidth: '10px', minHeight: '10px', maxWidth: '10px', maxHeight: '10px', color: '#9ca3af' }} />
+                    </span>
                     <span className="font-medium">{item.label}</span>
                   </a>
                 </motion.li>
@@ -164,7 +172,9 @@ const Footer = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <EnvelopeIcon className="w-3 h-3 mr-2" />
+                <span style={{ display: 'inline-flex', width: '12px', height: '12px', marginRight: '8px', flexShrink: 0, overflow: 'hidden' }}>
+                  <EnvelopeIcon style={{ width: '12px', height: '12px', minWidth: '12px', minHeight: '12px', maxWidth: '12px', maxHeight: '12px' }} />
+                </span>
                 Subscribe
               </motion.button>
             </div>

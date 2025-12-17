@@ -57,15 +57,34 @@ const GroupChat = () => {
       socket.emit('join_group_chat', id);
       
       socket.on('new_group_message', (data) => {
-        if (data.groupId === id) {
-          setMessages(prev => [...prev, {
-            _id: Date.now().toString(),
-            userId: data.userId,
-            content: data.message,
-            type: data.type || 'text',
-            metadata: data.metadata,
-            timestamp: data.timestamp
-          }]);
+        if (data.groupId === id && data.message) {
+          // Handle both old format (data.message as string) and new format (data.message as object)
+          const messageData = typeof data.message === 'string' 
+            ? {
+                _id: Date.now().toString(),
+                userId: data.userId,
+                content: data.message,
+                type: data.type || 'text',
+                metadata: data.metadata,
+                timestamp: data.timestamp
+              }
+            : {
+                _id: data.message._id || Date.now().toString(),
+                userId: data.message.userId || data.userId,
+                content: data.message.content,
+                type: data.message.type || data.type || 'text',
+                metadata: data.message.metadata || data.metadata,
+                timestamp: data.message.timestamp || data.timestamp,
+                edited: data.message.edited,
+                editedAt: data.message.editedAt
+              };
+          
+          // Check if message already exists to avoid duplicates
+          setMessages(prev => {
+            const exists = prev.some(m => m._id === messageData._id);
+            if (exists) return prev;
+            return [...prev, messageData];
+          });
         }
       });
 
@@ -118,37 +137,11 @@ const GroupChat = () => {
     try {
       const response = await groupChatApi.sendMessage(id, content);
       if (response.success) {
-        // Add user message
-        setMessages(prev => [...prev, {
-          _id: Date.now().toString(),
-          userId: user._id,
-          content,
-          type: 'text',
-          timestamp: new Date().toISOString()
-        }]);
-
-        // Add AI response if available
-        if (response.data.aiResponse) {
-          setTimeout(() => {
-            setMessages(prev => [...prev, {
-              _id: (Date.now() + 1).toString(),
-              userId: response.data.aiResponse.userId,
-              content: response.data.aiResponse.content,
-              type: 'ai',
-              timestamp: response.data.aiResponse.timestamp
-            }]);
-          }, 500);
-        }
-
-        // Emit to Socket.IO for real-time broadcast
-        if (socket && connected) {
-          socket.emit('group_chat_message', {
-            groupId: id,
-            userId: user._id,
-            message: content,
-            type: 'text'
-          });
-        }
+        // Messages will be added via Socket.IO real-time events
+        // Don't add them here to avoid duplicates
+        
+        // AI response will also come via Socket.IO
+        // The backend handles emitting both user and AI messages
       } else {
         toast.error('Failed to send message');
         setInput(content); // Restore input on error

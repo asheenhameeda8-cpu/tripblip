@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import inspector from 'vite-plugin-react-inspector'
 
 export default defineConfig({
   plugins: [
+    inspector(), // Add inspector BEFORE react plugin - Alt+Click to open in editor
     react({
       // Enable React Fast Refresh for instant updates
       fastRefresh: true,

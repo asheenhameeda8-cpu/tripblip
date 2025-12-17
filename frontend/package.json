@@ -63,6 +63,7 @@
     "jsdom": "^24.0.0",
     "msw": "^2.0.11",
     "vite": "^6.3.3",
+    "vite-plugin-react-inspector": "^0.3.3",
     "vitest": "^1.5.0"
   },
   "proxy": "http://localhost:5000"

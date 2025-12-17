@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
 import logoIcon from '../assets/images/tripblip_navbar_icon.jpg';
@@ -15,347 +15,613 @@ import {
   MapIcon,
   CpuChipIcon,
   ArrowRightOnRectangleIcon,
-  KeyIcon,
   RocketLaunchIcon,
-  ChatBubbleLeftRightIcon
+  ChatBubbleLeftRightIcon,
+  XMarkIcon,
+  Bars3Icon,
+  LockClosedIcon,
+  KeyIcon
 } from '@heroicons/react/24/outline';
 
 const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [showLockedModal, setShowLockedModal] = useState(false);
+  const [lockedFeature, setLockedFeature] = useState(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    // Close sidebar when route changes
+    setIsSidebarOpen(false);
+  }, [location.pathname]);
 
   const handleLogout = () => {
     logout();
     navigate('/');
+    setIsSidebarOpen(false);
   };
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
   };
 
-  const navVariants = {
-    hidden: { y: -100, opacity: 0 },
-    visible: { 
-      y: 0, 
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const menuVariants = {
-    hidden: { 
-      opacity: 0,
-      height: 0,
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut"
-      }
-    },
-    visible: { 
-      opacity: 1,
-      height: "auto",
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut"
-      }
-    }
-  };
+  const navItems = isAuthenticated ? [
+    { to: '/dashboard', label: 'Dashboard', Icon: HomeIcon },
+    { to: '/adventure/generate', label: 'Plan Trip', Icon: SparklesIcon },
+    { to: '/group-chats', label: 'Group Chats', Icon: ChatBubbleLeftRightIcon },
+    { to: '/inventory', label: 'Inventory', Icon: BriefcaseIcon },
+    { to: '/events', label: 'Events', Icon: CalendarIcon },
+    { to: '/friends', label: 'Friends', Icon: UserGroupIcon },
+    { to: '/leaderboard', label: 'Leaderboard', Icon: TrophyIcon },
+    { to: '/profile', label: 'Profile', Icon: UserIcon },
+    { to: '/notifications', label: 'Notifications', Icon: BellIcon },
+    { to: '/adventures', label: 'My Trips', Icon: MapIcon },
+    { to: '/agent', label: 'AI Assistant', Icon: CpuChipIcon }
+  ] : [
+    { to: '/', label: 'Home', Icon: HomeIcon },
+    { to: '/dashboard', label: 'Dashboard', Icon: HomeIcon, locked: true, description: 'Your personalized trip planning hub' },
+    { to: '/adventure/generate', label: 'Plan Trip', Icon: SparklesIcon, locked: true, description: 'AI-powered trip itinerary generator' },
+    { to: '/group-chats', label: 'Group Chats', Icon: ChatBubbleLeftRightIcon, locked: true, description: 'Coordinate with friends and groups' },
+    { to: '/inventory', label: 'Inventory', Icon: BriefcaseIcon, locked: true, description: 'Track your travel items and memories' },
+    { to: '/events', label: 'Events', Icon: CalendarIcon, locked: true, description: 'Manage your upcoming trips and events' },
+    { to: '/friends', label: 'Friends', Icon: UserGroupIcon, locked: true, description: 'Connect and plan with your friends' },
+    { to: '/leaderboard', label: 'Leaderboard', Icon: TrophyIcon, locked: true, description: 'See who\'s planning the most adventures' },
+    { to: '/profile', label: 'Profile', Icon: UserIcon, locked: true, description: 'Your personal tripblip profile' },
+    { to: '/notifications', label: 'Notifications', Icon: BellIcon, locked: true, description: 'Stay updated on your trips' },
+    { to: '/adventures', label: 'My Trips', Icon: MapIcon, locked: true, description: 'View and manage all your trips' },
+    { to: '/agent', label: 'AI Assistant', Icon: CpuChipIcon, locked: true, description: 'Get help from your AI trip planning assistant' }
+  ];
 
   return (
-    <motion.nav 
-      variants={navVariants}
-      initial="hidden"
-      animate="visible"
-      className={scrolled ? 'glass-dark' : ''}
-      style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, transition: 'all 0.3s', backdropFilter: scrolled ? 'blur(12px)' : 'none' }}
-    >
-      <div className="container px-4">
-        <div className="d-flex justify-content-between align-items-center" style={{ height: '5rem' }}>
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Link to="/" className="d-flex align-items-center" style={{ gap: '0.75rem' }}>
-              <motion.div
-                className="position-relative d-flex align-items-center justify-content-center"
-                style={{ width: '40px', height: '40px' }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <img 
-                  src={logoIcon} 
-                  alt="TripBlip Logo" 
-                  style={{ width: '40px', height: '40px', objectFit: 'contain', filter: 'drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1))', transition: 'all 0.3s' }}
-                />
-                <div className="position-absolute rounded-full" style={{ top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(to right, #8b5cf6, #ec4899)', opacity: 0.2, transition: 'opacity 0.3s' }}></div>
-              </motion.div>
-              <div className="d-flex align-items-center" style={{ gap: '0.5rem', transition: 'transform 0.3s' }}>
-                <span className="text-2xl font-bold gradient-text tracking-wide">tripblip</span>
-                <span className="text-sm gradient-text-secondary font-semibold tracking-widest">MAG 2.0</span>
-              </div>
-            </Link>
-          </motion.div>
+    <>
+      {/* Sidebar Toggle Button */}
+      <motion.button
+        onClick={toggleSidebar}
+        className="position-fixed"
+        style={{
+          top: '20px',
+          left: '20px',
+          zIndex: 100,
+          width: '48px',
+          height: '48px',
+          borderRadius: '12px',
+          background: 'rgba(255, 255, 255, 0.1)',
+          backdropFilter: 'blur(10px)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          transition: 'all 0.3s ease'
+        }}
+        whileHover={{ scale: 1.05, background: 'rgba(255, 255, 255, 0.15)' }}
+        whileTap={{ scale: 0.95 }}
+      >
+        <Bars3Icon style={{ width: '24px', height: '24px', color: 'white' }} />
+      </motion.button>
 
-          {/* Desktop Navigation */}
-          <div className="d-none d-lg-flex align-items-center gap-4">
-            {isAuthenticated ? (
-              <>
-                {[
-                  { to: '/dashboard', label: 'Dashboard', Icon: HomeIcon },
-                  { to: '/adventure/generate', label: 'Plan Trip', Icon: SparklesIcon },
-                  { to: '/group-chats', label: 'Group Chats', Icon: ChatBubbleLeftRightIcon },
-                  { to: '/inventory', label: 'Inventory', Icon: BriefcaseIcon },
-                  { to: '/events', label: 'Events', Icon: CalendarIcon },
-                  { to: '/friends', label: 'Friends', Icon: UserGroupIcon },
-                  { to: '/leaderboard', label: 'Leaderboard', Icon: TrophyIcon }
-                ].map((item, index) => (
-                  <motion.div
-                    key={item.to}
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Link
-                      to={item.to}
-                      className="flex items-center space-x-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 group"
-                    >
-                      <item.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors duration-300" />
-                      <span className="font-semibold text-lg text-white group-hover:text-purple-300 transition-colors duration-300">
-                        {item.label}
-                      </span>
-                    </Link>
-                  </motion.div>
-                ))}
-                
-                {/* User Menu */}
-                <motion.div 
-                  className="position-relative"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.6 }}
-                  onMouseEnter={() => setIsDropdownOpen(true)}
-                  onMouseLeave={() => setIsDropdownOpen(false)}
+      {/* Overlay */}
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={toggleSidebar}
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: 'rgba(0, 0, 0, 0.5)',
+              backdropFilter: 'blur(4px)',
+              zIndex: 99
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Sidebar */}
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <motion.div
+            initial={{ x: -320 }}
+            animate={{ x: 0 }}
+            exit={{ x: -320 }}
+            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              height: '100vh',
+              width: '280px',
+              background: 'rgba(11, 16, 32, 0.95)',
+              backdropFilter: 'blur(20px)',
+              borderRight: '1px solid rgba(255, 255, 255, 0.1)',
+              zIndex: 100,
+              overflowY: 'auto',
+              boxShadow: '4px 0 24px rgba(0, 0, 0, 0.3)'
+            }}
+          >
+            <div style={{ padding: '1.5rem' }}>
+              {/* Header */}
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <Link 
+                  to="/" 
+                  className="d-flex align-items-center" 
+                  style={{ gap: '0.75rem', textDecoration: 'none' }}
+                  onClick={() => setIsSidebarOpen(false)}
                 >
-                  <button className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 group">
-                    <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-lg group-hover:scale-110 transition-transform duration-300">
+                  <motion.div
+                    className="position-relative d-flex align-items-center justify-content-center"
+                    style={{ width: '48px', height: '48px', borderRadius: '50%', overflow: 'hidden' }}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <img 
+                      src={logoIcon} 
+                      alt="TripBlip Logo" 
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1))' }}
+                    />
+                    <div className="position-absolute" style={{ top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(to right, #8b5cf6, #ec4899)', opacity: 0.2, borderRadius: '50%' }}></div>
+                  </motion.div>
+                  <div className="d-flex flex-column">
+                    <span className="font-bold gradient-text" style={{ fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.02em', textDecoration: 'none' }}>tripblip</span>
+                    <span className="text-xs gradient-text-secondary font-semibold tracking-widest">MAG 2.0</span>
+                  </div>
+                </Link>
+                <motion.button
+                  onClick={toggleSidebar}
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    borderRadius: '8px',
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    border: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    color: 'white'
+                  }}
+                  whileHover={{ background: 'rgba(255, 255, 255, 0.2)' }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <XMarkIcon style={{ width: '20px', height: '20px' }} />
+                </motion.button>
+              </div>
+
+              {/* User Info (if authenticated) */}
+              {isAuthenticated && user && (
+                <div style={{ 
+                  padding: '1rem', 
+                  borderRadius: '12px', 
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  marginBottom: '1.5rem',
+                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                }}>
+                  <div className="d-flex align-items-center" style={{ gap: '0.75rem' }}>
+                    <div style={{ 
+                      width: '40px', 
+                      height: '40px', 
+                      borderRadius: '50%',
+                      background: 'linear-gradient(to right, #8b5cf6, #ec4899)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'white',
+                      fontWeight: 'bold',
+                      fontSize: '1.1rem'
+                    }}>
                       {user?.name?.charAt(0).toUpperCase() || 'U'}
                     </div>
-                    <div className="text-left">
-                      <div className="font-bold text-lg text-gray-100 group-hover:text-purple-300 transition-colors duration-300">
+                    <div>
+                      <div style={{ fontWeight: 600, color: 'white', fontSize: '0.95rem' }}>
                         {user?.name || 'User'}
                       </div>
-                      <div className="text-sm text-gray-300 font-medium">Adventurer</div>
+                      <div style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Adventurer</div>
                     </div>
-              <motion.svg 
-                className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors duration-300"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                animate={{ rotate: isDropdownOpen ? 180 : 0 }}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </motion.svg>
-                  </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Navigation Links */}
+              <div style={{ marginBottom: '1rem' }}>
+                {navItems.map((item, index) => {
+                  const isActive = location.pathname === item.to;
+                  const isLocked = item.locked && !isAuthenticated;
                   
-                  {/* Dropdown Menu */}
-                  <AnimatePresence>
-                    {isDropdownOpen && (
-                      <motion.div 
-                        className="position-absolute end-0 top-full w-56 glass rounded-2xl border border-white/20 overflow-hidden z-50"
-                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                        transition={{ duration: 0.15 }}
-                      >
-                    <div className="py-2">
-                      {[
-                        { to: '/profile', label: 'Profile', Icon: UserIcon },
-                        { to: '/notifications', label: 'Notifications', Icon: BellIcon },
-                        { to: '/adventures', label: 'My Trips', Icon: MapIcon },
-                        { to: '/agent', label: 'AI Assistant', Icon: CpuChipIcon }
-                      ].map((item, index) => (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group"
-                        >
-                          <item.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors duration-300" />
-                          <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
-                            {item.label}
-                          </span>
-                        </Link>
-                      ))}
-                      <div className="border-t border-white/10 my-2" />
-                      <button
-                        onClick={handleLogout}
-                        className="flex items-center space-x-3 px-4 py-3 w-full text-left hover:bg-red-500/20 transition-colors duration-200 group"
-                      >
-                        <ArrowRightOnRectangleIcon className="w-3 h-3 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
-                        <span className="text-red-400 group-hover:text-red-300 transition-colors duration-300 font-semibold text-lg">
-                          Sign Out
-                        </span>
-                      </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="flex items-center px-8 py-3 rounded-lg hover:bg-white/10 transition-all duration-300 font-bold text-lg text-white hover:text-purple-300 no-underline"
-                >
-                  <KeyIcon className="w-3 h-3 mr-2" />
-                  Sign In
-                </Link>
-                <Link
-                  to="/register"
-                  className="btn-modern btn-primary px-8 py-3 text-lg font-bold glow no-underline"
-                >
-                  Get Started
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="d-lg-none">
-            <motion.button
-              onClick={toggleMenu}
-              className="p-2 rounded-lg hover:bg-white/10 transition-all duration-300"
-              whileTap={{ scale: 0.95 }}
-            >
-              <motion.svg
-                className="w-6 h-6 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                animate={{ rotate: isMenuOpen ? 90 : 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </motion.svg>
-            </motion.button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div
-              variants={menuVariants}
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-              className="d-lg-none glass rounded-2xl mt-4 mb-4 overflow-hidden"
-            >
-              <div className="py-4">
-                {isAuthenticated ? (
-                  <>
-                    {/* User Info */}
-                    <div className="px-4 py-3 border-b border-white/10 mb-4">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                          {user?.name?.charAt(0).toUpperCase() || 'U'}
-                        </div>
-                        <div>
-                          <div className="font-bold text-lg text-gray-100">{user?.name || 'User'}</div>
-                          <div className="text-base text-gray-300 font-medium">Adventurer</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Navigation Links */}
-                    {[
-                      { to: '/dashboard', label: 'Dashboard', Icon: HomeIcon },
-                      { to: '/adventure/generate', label: 'Plan Trip', Icon: SparklesIcon },
-                      { to: '/inventory', label: 'My Inventory', Icon: BriefcaseIcon },
-                      { to: '/events', label: 'Events', Icon: CalendarIcon },
-                      { to: '/friends', label: 'Friends', Icon: UserGroupIcon },
-                      { to: '/leaderboard', label: 'Leaderboard', Icon: TrophyIcon },
-                      { to: '/profile', label: 'Profile', Icon: UserIcon },
-                      { to: '/notifications', label: 'Notifications', Icon: BellIcon },
-                      { to: '/adventures', label: 'My Trips', Icon: MapIcon },
-                      { to: '/agent', label: 'AI Assistant', Icon: CpuChipIcon }
-                    ].map((item, index) => (
+                  if (isLocked) {
+                    return (
                       <motion.div
                         key={item.to}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.05 }}
                       >
-                        <Link
-                          to={item.to}
-                          className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group"
-                          onClick={() => setIsMenuOpen(false)}
+                        <div
+                          onClick={() => {
+                            setLockedFeature(item);
+                            setShowLockedModal(true);
+                          }}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.75rem',
+                            padding: '0.75rem 1rem',
+                            borderRadius: '10px',
+                            marginBottom: '0.5rem',
+                            cursor: 'pointer',
+                            background: 'transparent',
+                            border: '1px solid transparent',
+                            transition: 'all 0.2s ease',
+                            color: '#9ca3af',
+                            opacity: 0.7,
+                            position: 'relative'
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                            e.currentTarget.style.opacity = '1';
+                            e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.background = 'transparent';
+                            e.currentTarget.style.opacity = '0.7';
+                            e.currentTarget.style.borderColor = 'transparent';
+                          }}
                         >
-                          <item.Icon className="w-3 h-3 text-white group-hover:text-purple-300 transition-colors duration-300" />
-                          <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
-                            {item.label}
+                          <span style={{ display: 'inline-flex', width: '20px', height: '20px', flexShrink: 0, overflow: 'hidden', position: 'relative' }}>
+                            {React.createElement(item.Icon, { style: { width: '20px', height: '20px', minWidth: '20px', minHeight: '20px', maxWidth: '20px', maxHeight: '20px' } })}
+                            <span style={{
+                              position: 'absolute',
+                              top: '-4px',
+                              right: '-4px',
+                              width: '12px',
+                              height: '12px',
+                              borderRadius: '50%',
+                              background: 'rgba(139, 92, 246, 0.9)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              border: '1.5px solid rgba(11, 16, 32, 0.95)'
+                            }}>
+                              <LockClosedIcon style={{ width: '8px', height: '8px', color: 'white' }} />
+                            </span>
                           </span>
-                        </Link>
+                          <span style={{ fontWeight: 500, fontSize: '0.95rem', flex: 1 }}>{item.label}</span>
+                        </div>
                       </motion.div>
-                    ))}
-                    
-                    <div className="border-t border-white/10 my-2" />
-                    <button
-                      onClick={() => {
-                        handleLogout();
-                        setIsMenuOpen(false);
-                      }}
-                      className="flex items-center space-x-3 px-4 py-3 w-full text-left hover:bg-red-500/20 transition-colors duration-200 group"
+                    );
+                  }
+                  
+                  return (
+                    <motion.div
+                      key={item.to}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
                     >
-                      <ArrowRightOnRectangleIcon className="w-4 h-4 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
-                      <span className="text-red-400 group-hover:text-red-300 transition-colors duration-300 font-semibold text-lg">
-                        Sign Out
-                      </span>
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      to="/login"
-                      className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group no-underline"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <KeyIcon className="w-4 h-4 text-white group-hover:text-purple-300 transition-colors duration-300" />
-                      <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
-                        Sign In
-                      </span>
-                    </Link>
-                    <Link
-                      to="/register"
-                      className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group mx-4 mt-2 btn-modern btn-primary justify-center no-underline"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <span className="font-bold text-lg">Get Started</span>
-                    </Link>
-                  </>
-                )}
+                      <Link
+                        to={item.to}
+                        onClick={() => setIsSidebarOpen(false)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.75rem',
+                          padding: '0.75rem 1rem',
+                          borderRadius: '10px',
+                          marginBottom: '0.5rem',
+                          textDecoration: 'none',
+                          background: isActive ? 'rgba(139, 92, 246, 0.2)' : 'transparent',
+                          border: isActive ? '1px solid rgba(139, 92, 246, 0.3)' : '1px solid transparent',
+                          transition: 'all 0.2s ease',
+                          color: isActive ? '#a78bfa' : '#d1d5db'
+                        }}
+                        onMouseEnter={(e) => {
+                          if (!isActive) {
+                            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                          }
+                        }}
+                        onMouseLeave={(e) => {
+                          if (!isActive) {
+                            e.currentTarget.style.background = 'transparent';
+                          }
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', width: '20px', height: '20px', flexShrink: 0, overflow: 'hidden' }}>
+                          {React.createElement(item.Icon, { style: { width: '20px', height: '20px', minWidth: '20px', minHeight: '20px', maxWidth: '20px', maxHeight: '20px' } })}
+                        </span>
+                        <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>{item.label}</span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Auth Buttons */}
+              {!isAuthenticated ? (
+                <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                  <Link
+                    to="/register"
+                    onClick={() => setIsSidebarOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                      padding: '12px 20px',
+                      borderRadius: '12px',
+                      background: 'linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%)',
+                      color: 'white',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                      marginBottom: '0.75rem',
+                      boxShadow: '0 4px 14px 0 rgba(139, 92, 246, 0.4)',
+                      transition: 'all 0.3s ease',
+                      lineHeight: '1.5'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = 'translateY(-2px)';
+                      e.currentTarget.style.boxShadow = '0 6px 20px 0 rgba(139, 92, 246, 0.5)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = 'translateY(0)';
+                      e.currentTarget.style.boxShadow = '0 4px 14px 0 rgba(139, 92, 246, 0.4)';
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', width: '18px', height: '18px', flexShrink: 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+                      <RocketLaunchIcon style={{ width: '18px', height: '18px', minWidth: '18px', minHeight: '18px', maxWidth: '18px', maxHeight: '18px' }} />
+                    </span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>Get Started</span>
+                  </Link>
+                  <Link
+                    to="/login"
+                    onClick={() => setIsSidebarOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      padding: '12px 20px',
+                      borderRadius: '12px',
+                      background: 'rgba(255, 255, 255, 0.1)',
+                      backdropFilter: 'blur(10px)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      color: 'white',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                      transition: 'all 0.3s ease',
+                      lineHeight: '1.5'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
+                      e.currentTarget.style.transform = 'translateY(-2px)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+                      e.currentTarget.style.transform = 'translateY(0)';
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>Sign In</span>
+                  </Link>
+                </div>
+              ) : (
+                <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                  <button
+                    onClick={handleLogout}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                      width: '100%',
+                      padding: '12px 20px',
+                      borderRadius: '12px',
+                      background: 'rgba(239, 68, 68, 0.1)',
+                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                      color: '#ef4444',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      transition: 'all 0.3s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = 'rgba(239, 68, 68, 0.2)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)';
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', width: '18px', height: '18px', flexShrink: 0, overflow: 'hidden' }}>
+                      <ArrowRightOnRectangleIcon style={{ width: '18px', height: '18px', minWidth: '18px', minHeight: '18px', maxWidth: '18px', maxHeight: '18px' }} />
+                    </span>
+                    Sign Out
+                  </button>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Locked Feature Modal */}
+      <AnimatePresence>
+        {showLockedModal && lockedFeature && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+            style={{ 
+              background: 'rgba(0, 0, 0, 0.8)', 
+              backdropFilter: 'blur(4px)',
+              zIndex: 1001 
+            }}
+            onClick={() => setShowLockedModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              className="card-modern"
+              style={{ 
+                maxWidth: '500px', 
+                width: '90%',
+                padding: '2.5rem'
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="d-flex justify-content-between align-items-start mb-4">
+                <div className="d-flex align-items-center" style={{ gap: '1rem' }}>
+                  <div style={{
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: '12px',
+                    background: 'rgba(139, 92, 246, 0.2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}>
+                    <span style={{ display: 'flex', width: '24px', height: '24px', alignItems: 'center', justifyContent: 'center' }}>
+                      {React.createElement(lockedFeature.Icon, { style: { width: '24px', height: '24px', color: '#a78bfa' } })}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="font-bold gradient-text mb-1" style={{ fontSize: '1.5rem', margin: 0 }}>
+                      {lockedFeature.label}
+                    </h3>
+                    <p style={{ color: '#9ca3af', fontSize: '0.9rem', margin: 0 }}>
+                      {lockedFeature.description}
+                    </p>
+                  </div>
+                </div>
+                <motion.button
+                  onClick={() => setShowLockedModal(false)}
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    borderRadius: '8px',
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    border: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    color: 'white',
+                    flexShrink: 0
+                  }}
+                  whileHover={{ background: 'rgba(255, 255, 255, 0.2)' }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <XMarkIcon style={{ width: '20px', height: '20px' }} />
+                </motion.button>
+              </div>
+
+              <div style={{
+                padding: '1.5rem',
+                borderRadius: '12px',
+                background: 'rgba(139, 92, 246, 0.1)',
+                border: '1px solid rgba(139, 92, 246, 0.3)',
+                marginBottom: '1.5rem',
+                textAlign: 'center'
+              }}>
+                <div style={{ 
+                  fontSize: '3rem', 
+                  marginBottom: '0.5rem',
+                  lineHeight: '1'
+                }}>
+                  🔒
+                </div>
+                <h4 style={{ 
+                  color: '#e5e7eb', 
+                  fontSize: '1.2rem', 
+                  fontWeight: 600,
+                  marginBottom: '0.5rem'
+                }}>
+                  This Feature is Locked
+                </h4>
+                <p style={{ 
+                  color: '#d1d5db', 
+                  fontSize: '1rem',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Create a free account to unlock <strong>{lockedFeature.label}</strong> and start planning your perfect trips!
+                </p>
+              </div>
+
+              <div className="d-flex flex-column flex-sm-row gap-3">
+                <Link
+                  to="/register"
+                  className="btn-modern btn-primary"
+                  style={{ 
+                    flex: 1,
+                    fontSize: '1rem', 
+                    padding: '0',
+                    borderRadius: '12px',
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease',
+                    boxShadow: '0 4px 14px 0 rgba(139, 92, 246, 0.4)',
+                    height: '48px',
+                    paddingLeft: '28px',
+                    paddingRight: '28px',
+                    lineHeight: '48px'
+                  }}
+                  onClick={() => {
+                    setShowLockedModal(false);
+                    setIsSidebarOpen(false);
+                  }}
+                >
+                  <span style={{ display: 'flex', width: '18px', height: '18px', flexShrink: 0, alignItems: 'center', justifyContent: 'center' }}>
+                    <RocketLaunchIcon style={{ width: '18px', height: '18px', minWidth: '18px', minHeight: '18px', maxWidth: '18px', maxHeight: '18px' }} />
+                  </span>
+                  Create Free Account
+                </Link>
+                <Link
+                  to="/login"
+                  className="btn-modern btn-glass"
+                  style={{ 
+                    flex: 1,
+                    fontSize: '1rem', 
+                    padding: '0',
+                    borderRadius: '12px',
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease',
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    backdropFilter: 'blur(10px)',
+                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    height: '48px',
+                    paddingLeft: '28px',
+                    paddingRight: '28px',
+                    lineHeight: '48px'
+                  }}
+                  onClick={() => {
+                    setShowLockedModal(false);
+                    setIsSidebarOpen(false);
+                  }}
+                >
+                  <span style={{ display: 'flex', width: '18px', height: '18px', flexShrink: 0, alignItems: 'center', justifyContent: 'center' }}>
+                    <KeyIcon style={{ width: '18px', height: '18px', minWidth: '18px', minHeight: '18px', maxWidth: '18px', maxHeight: '18px' }} />
+                  </span>
+                  Sign In
+                </Link>
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

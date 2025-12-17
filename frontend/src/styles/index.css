@@ -83,6 +83,98 @@ code {
   width: 100%;
   background: var(--dark);
   position: relative;
+  margin: 0 !important;
+  padding: 0 !important;
+  top: 0 !important;
+}
+
+html {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Ensure body has no spacing that could affect homepage */
+body {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Nuclear option: Remove ALL spacing from homepage structure */
+body > #root > div > main > div > div.home-page-wrapper > section.home-hero:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+}
+
+/* Remove spacing from all content inside home-hero */
+.home-hero .container,
+.home-hero .container > *,
+.home-hero .text-center,
+.home-hero .text-center > *:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Remove default margins from h1, p, and other elements in hero */
+.home-hero h1,
+.home-hero p,
+.home-hero img,
+.home-hero .d-flex,
+.home-hero .motion-div,
+.home-hero [class*="motion"] {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Target the very first visible element */
+.home-hero .text-center > *:first-child,
+.home-hero .container > *:first-child,
+.home-hero > *:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Remove any spacing from Bootstrap utility classes in hero */
+.home-hero .mb-4,
+.home-hero .mb-5,
+.home-hero .mt-* {
+  margin-top: 0 !important;
+}
+
+/* Ensure the homepage starts at absolute top of viewport */
+body > #root > div > main > div > div.home-page-wrapper {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  position: relative !important;
+  top: 0 !important;
+}
+
+/* Make sure first section touches the top */
+.home-page-wrapper > section:first-child.home-hero {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  position: relative !important;
+  top: 0 !important;
+}
+
+/* Force homepage to start at absolute top - override everything */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+
+#root {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh !important;
+}
+
+/* Remove any potential spacing from viewport */
+body > #root > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  min-height: 100vh !important;
 }
 
 /* Centering helpers to complement Bootstrap */
@@ -484,36 +576,197 @@ code {
   }
 }
 
-/* Icon Size Utilities - Simple, non-aggressive sizing */
-/* Note: Icons are now sized via container divs in JSX, so these are just fallbacks */
-.icon-xs svg {
-  width: 12px;
-  height: 12px;
+/* Icon sizing is handled via container divs in JSX - no global CSS needed */
+
+/* Override Bootstrap container spacing for homepage - FORCE NO SPACING */
+.home-hero,
+.home-hero * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
-.icon-sm svg {
-  width: 14px;
-  height: 14px;
+.home-hero .container,
+.home-hero .container *,
+.container {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
 }
 
-.icon-md svg {
-  width: 16px;
-  height: 16px;
+/* Specifically target homepage route to remove all top spacing */
+body > #root > div > main > div > div > section.home-hero {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
-.icon-lg svg {
-  width: 18px;
-  height: 18px;
+/* Target the motion.div wrapper in Home component */
+body > #root > div > main > div > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
-.icon-xl svg {
-  width: 20px;
-  height: 20px;
+/* Target the first section in Home */
+body > #root > div > main > div > div > section:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
-.icon-2xl svg {
-  width: 24px;
-  height: 24px;
+/* Override Bootstrap container for homepage */
+.home-hero .container {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Override Bootstrap container default styles */
+.container {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Target the first container in home-hero specifically */
+.home-hero > .container:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Ensure Home page starts at top - override ALL spacing */
+body > #root > div > main,
+main,
+main.main-content {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  top: 0 !important;
+  position: relative !important;
+}
+
+/* Specifically for homepage - remove all top spacing from main */
+/* Target Routes wrapper when Home is rendered */
+body > #root > div > main > div > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+body > #root > div {
+  margin: 0 !important;
+  padding: 0 !important;
+  top: 0 !important;
+}
+
+/* Force Home component to start at absolute top */
+body > #root > div > main > div > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+body > #root > div > main > div > div > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+body > #root > div > main > div > div > div > section {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Remove any default spacing from all elements in the chain */
+body > #root,
+body > #root > div,
+body > #root > div > main,
+body > #root > div > main > div,
+body > #root > div > main > div > div,
+body > #root > div > main > div > div > div,
+body > #root > div > main > div > div > div > section {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Ensure first content element has no spacing */
+.home-hero > .container:first-child > div:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  line-height: normal !important;
+}
+
+/* Override any Bootstrap or default spacing */
+.home-hero .container .text-center {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* AGGRESSIVE: Force homepage to start at absolute top - target every possible element */
+[class*="home-hero"],
+section.home-hero,
+.home-hero section,
+.home-hero div,
+.home-hero .container,
+.home-hero .container > *,
+.home-hero > * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Target the very first element in Home component */
+body > #root > div > main > div > div > *:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Target Routes component wrapper */
+body > #root > div > main > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Target Home component directly when rendered by Routes */
+body > #root > div > main > div > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Specifically target the motion.div wrapper in Home */
+.home-page-wrapper,
+body > #root > div > main > div > div.home-page-wrapper,
+main > div > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
+  display: block !important;
+  border-top: none !important;
+}
+
+/* Target the first section inside home-page-wrapper */
+.home-page-wrapper > section:first-child,
+.home-page-wrapper > section.home-hero,
+main > div > div > section:first-child,
+main > div > div > section.home-hero {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+}
+
+/* Ensure no spacing between Navbar and main content */
+body > #root > div > main {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Remove any potential spacing from Routes wrapper */
+main > div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Bootstrap container override for homepage only */
+.home-hero .container,
+.home-hero .container-fluid {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 /* Reduced motion support */
