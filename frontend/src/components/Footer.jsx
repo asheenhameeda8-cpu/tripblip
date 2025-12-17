@@ -1,6 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import {
+  MapIcon,
+  SparklesIcon,
+  CalendarIcon,
+  UserGroupIcon,
+  TrophyIcon,
+  CpuChipIcon,
+  QuestionMarkCircleIcon,
+  PhoneIcon,
+  LockClosedIcon,
+  DocumentTextIcon,
+  BugAntIcon,
+  EnvelopeIcon
+} from '@heroicons/react/24/outline';
 
 const Footer = () => {
   const containerVariants = {
@@ -39,44 +53,30 @@ const Footer = () => {
           {/* Brand */}
           <motion.div variants={itemVariants} className="col-md-6">
             <div className="flex items-center space-x-3 mb-6">
-              <motion.div
-                className="text-4xl"
-                animate={{ rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-              >
-                🗺️
-              </motion.div>
+              <MapIcon className="w-10 h-10 text-purple-400" />
               <div>
                 <span className="text-2xl font-bold gradient-text">tripblip</span>
-                <br />
-                <span className="text-sm gradient-text-secondary font-medium">MAG 2.0</span>
               </div>
             </div>
-            <p className="text-gray-300 mb-6 leading-relaxed max-w-md">
-              Your AI-powered adventure companion. Discover extraordinary experiences, 
-              connect with fellow explorers, and create memories that last forever.
+            <p className="text-gray-200 mb-6 leading-relaxed max-w-md">
+              Plan local day trips with friends. Get personalized itineraries, 
+              real-time cost estimates, and seamless coordination for your perfect day out.
             </p>
             <div className="flex space-x-4">
               {[
-                { icon: '📧', label: 'Email', href: 'mailto:hello@tripblip.com' },
-                { icon: '📘', label: 'Facebook', href: '#' },
-                { icon: '🐦', label: 'Twitter', href: '#' },
-                { icon: '📷', label: 'Instagram', href: '#' },
-                { icon: '💼', label: 'LinkedIn', href: '#' }
+                { Icon: EnvelopeIcon, label: 'Email', href: 'mailto:hello@tripblip.com' }
               ].map((social, index) => (
                 <motion.a
                   key={social.label}
                   href={social.href}
-                  className="w-12 h-12 glass rounded-xl flex items-center justify-center text-xl hover:scale-110 transition-all duration-300 group"
+                  className="w-10 h-10 glass rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300 group"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <span className="group-hover:scale-110 transition-transform duration-300">
-                    {social.icon}
-                  </span>
+                  <social.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors" />
                 </motion.a>
               ))}
             </div>
@@ -87,11 +87,11 @@ const Footer = () => {
             <h3 className="text-xl font-black mb-6 gradient-text" style={{ fontFamily: 'Poppins, sans-serif' }}>Quick Links</h3>
             <ul className="space-y-3">
               {[
-                { to: '/adventure/generate', label: 'Generate Adventure', icon: '✨' },
-                { to: '/events', label: 'Browse Events', icon: '🎉' },
-                { to: '/friends', label: 'Find Friends', icon: '👥' },
-                { to: '/leaderboard', label: 'Leaderboard', icon: '🏆' },
-                { to: '/agent', label: 'AI Assistant', icon: '🤖' }
+                { to: '/adventure/generate', label: 'Plan Day Trip', Icon: SparklesIcon },
+                { to: '/events', label: 'Browse Events', Icon: CalendarIcon },
+                { to: '/friends', label: 'Find Friends', Icon: UserGroupIcon },
+                { to: '/leaderboard', label: 'Leaderboard', Icon: TrophyIcon },
+                { to: '/agent', label: 'AI Assistant', Icon: CpuChipIcon }
               ].map((link, index) => (
                 <motion.li
                   key={link.to}
@@ -101,12 +101,10 @@ const Footer = () => {
                 >
                   <Link 
                     to={link.to} 
-                    className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors duration-300 group"
+                    className="flex items-center space-x-2 text-gray-200 hover:text-white transition-colors duration-300 group"
                   >
-                    <span className="text-sm group-hover:scale-110 transition-transform duration-300">
-                      {link.icon}
-                    </span>
-                    <span className="font-black" style={{ fontFamily: 'Poppins, sans-serif' }}>{link.label}</span>
+                    <link.Icon className="w-4 h-4 text-gray-400 group-hover:text-purple-300 transition-colors" />
+                    <span className="font-medium">{link.label}</span>
                   </Link>
                 </motion.li>
               ))}
@@ -118,11 +116,11 @@ const Footer = () => {
             <h3 className="text-xl font-black mb-6 gradient-text-secondary" style={{ fontFamily: 'Poppins, sans-serif' }}>Support</h3>
             <ul className="space-y-3">
               {[
-                { label: 'Help Center', icon: '❓', href: '#' },
-                { label: 'Contact Us', icon: '📞', href: '#' },
-                { label: 'Privacy Policy', icon: '🔒', href: '#' },
-                { label: 'Terms of Service', icon: '📋', href: '#' },
-                { label: 'Bug Reports', icon: '🐛', href: '#' }
+                { label: 'Help Center', Icon: QuestionMarkCircleIcon, href: '#' },
+                { label: 'Contact Us', Icon: PhoneIcon, href: '#' },
+                { label: 'Privacy Policy', Icon: LockClosedIcon, href: '#' },
+                { label: 'Terms of Service', Icon: DocumentTextIcon, href: '#' },
+                { label: 'Bug Reports', Icon: BugAntIcon, href: '#' }
               ].map((item, index) => (
                 <motion.li
                   key={item.label}
@@ -132,12 +130,10 @@ const Footer = () => {
                 >
                   <a 
                     href={item.href} 
-                    className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors duration-300 group"
+                    className="flex items-center space-x-2 text-gray-200 hover:text-white transition-colors duration-300 group"
                   >
-                    <span className="text-sm group-hover:scale-110 transition-transform duration-300">
-                      {item.icon}
-                    </span>
-                    <span className="font-black" style={{ fontFamily: 'Poppins, sans-serif' }}>{item.label}</span>
+                    <item.Icon className="w-4 h-4 text-gray-400 group-hover:text-green-300 transition-colors" />
+                    <span className="font-medium">{item.label}</span>
                   </a>
                 </motion.li>
               ))}
@@ -164,11 +160,11 @@ const Footer = () => {
                 className="input-modern flex-1"
               />
               <motion.button
-                className="btn-modern btn-primary px-6 py-3 glow"
+                className="btn-modern btn-primary px-6 py-3 glow flex items-center"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <span className="mr-2">📧</span>
+                <EnvelopeIcon className="w-5 h-5 mr-2" />
                 Subscribe
               </motion.button>
             </div>
@@ -181,27 +177,9 @@ const Footer = () => {
           className="border-top border-white/10 mt-4 pt-4"
         >
           <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-md-between">
-            <div className="d-flex align-items-center gap-3 mb-3 mb-md-0">
-              <p className="text-gray-400 small mb-0">
-                © 2024 tripblip MAG 2.0. All rights reserved.
-              </p>
-              <div className="d-flex align-items-center gap-2 small text-gray-400">
-                <span>Made with</span>
-                <motion.span
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                >
-                  ❤️
-                </motion.span>
-                <span>for adventure seekers</span>
-              </div>
-            </div>
-            
-            <div className="d-flex align-items-center gap-3 small text-gray-400">
-              <span>🌍 Available worldwide</span>
-              <span>🔒 Secure & Private</span>
-              <span>⚡ Lightning Fast</span>
-            </div>
+            <p className="text-gray-200 small mb-0">
+              © 2025 tripblip. All rights reserved.
+            </p>
           </div>
         </motion.div>
       </div>

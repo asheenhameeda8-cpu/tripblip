@@ -3,6 +3,21 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
 import logoIcon from '../assets/images/tripblip_navbar_icon.jpg';
+import {
+  HomeIcon,
+  SparklesIcon,
+  BriefcaseIcon,
+  CalendarIcon,
+  UserGroupIcon,
+  TrophyIcon,
+  UserIcon,
+  BellIcon,
+  MapIcon,
+  CpuChipIcon,
+  ArrowRightOnRectangleIcon,
+  KeyIcon,
+  RocketLaunchIcon
+} from '@heroicons/react/24/outline';
 
 const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
@@ -104,12 +119,12 @@ const Navbar = () => {
             {isAuthenticated ? (
               <>
                 {[
-                  { to: '/dashboard', label: 'Dashboard', icon: '🏠' },
-                  { to: '/adventure/generate', label: 'Generate', icon: '✨' },
-                  { to: '/inventory', label: 'Inventory', icon: '🎒' },
-                  { to: '/events', label: 'Events', icon: '🎉' },
-                  { to: '/friends', label: 'Friends', icon: '👥' },
-                  { to: '/leaderboard', label: 'Leaderboard', icon: '🏆' }
+                  { to: '/dashboard', label: 'Dashboard', Icon: HomeIcon },
+                  { to: '/adventure/generate', label: 'Plan Trip', Icon: SparklesIcon },
+                  { to: '/inventory', label: 'Inventory', Icon: BriefcaseIcon },
+                  { to: '/events', label: 'Events', Icon: CalendarIcon },
+                  { to: '/friends', label: 'Friends', Icon: UserGroupIcon },
+                  { to: '/leaderboard', label: 'Leaderboard', Icon: TrophyIcon }
                 ].map((item, index) => (
                   <motion.div
                     key={item.to}
@@ -121,9 +136,7 @@ const Navbar = () => {
                       to={item.to}
                       className="flex items-center space-x-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 group"
                     >
-                      <span className="text-lg group-hover:scale-110 transition-transform duration-300">
-                        {item.icon}
-                      </span>
+                      <item.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
                       <span className="font-semibold text-lg text-white group-hover:text-purple-300 transition-colors duration-300">
                         {item.label}
                       </span>
@@ -150,12 +163,15 @@ const Navbar = () => {
                       </div>
                       <div className="text-sm text-gray-300 font-medium">Adventurer</div>
                     </div>
-                    <motion.span 
-                      className="text-gray-400 group-hover:text-white transition-colors duration-300"
-                      animate={{ rotate: isDropdownOpen ? 180 : 0 }}
-                    >
-                      ▼
-                    </motion.span>
+              <motion.svg 
+                className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors duration-300"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                animate={{ rotate: isDropdownOpen ? 180 : 0 }}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </motion.svg>
                   </button>
                   
                   {/* Dropdown Menu */}
@@ -170,19 +186,17 @@ const Navbar = () => {
                       >
                     <div className="py-2">
                       {[
-                        { to: '/profile', label: 'Profile', icon: '👤' },
-                        { to: '/notifications', label: 'Notifications', icon: '🔔' },
-                        { to: '/adventures', label: 'My Adventures', icon: '🗺️' },
-                        { to: '/agent', label: 'AI Assistant', icon: '🤖' }
+                        { to: '/profile', label: 'Profile', Icon: UserIcon },
+                        { to: '/notifications', label: 'Notifications', Icon: BellIcon },
+                        { to: '/adventures', label: 'My Trips', Icon: MapIcon },
+                        { to: '/agent', label: 'AI Assistant', Icon: CpuChipIcon }
                       ].map((item, index) => (
                         <Link
                           key={item.to}
                           to={item.to}
                           className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group"
                         >
-                          <span className="text-xl group-hover:scale-110 transition-transform duration-300">
-                            {item.icon}
-                          </span>
+                          <item.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
                           <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
                             {item.label}
                           </span>
@@ -193,7 +207,7 @@ const Navbar = () => {
                         onClick={handleLogout}
                         className="flex items-center space-x-3 px-4 py-3 w-full text-left hover:bg-red-500/20 transition-colors duration-200 group"
                       >
-                        <span className="text-xl group-hover:scale-110 transition-transform duration-300">🚪</span>
+                        <ArrowRightOnRectangleIcon className="w-5 h-5 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
                         <span className="text-red-400 group-hover:text-red-300 transition-colors duration-300 font-semibold text-lg">
                           Sign Out
                         </span>
@@ -208,16 +222,15 @@ const Navbar = () => {
               <>
                 <Link
                   to="/login"
-                  className="px-8 py-3 rounded-lg hover:bg-white/10 transition-all duration-300 font-bold text-lg text-white hover:text-purple-300 no-underline"
+                  className="flex items-center px-8 py-3 rounded-lg hover:bg-white/10 transition-all duration-300 font-bold text-lg text-white hover:text-purple-300 no-underline"
                 >
-                  <span className="text-xl mr-2">🔑</span>
+                  <KeyIcon className="w-5 h-5 mr-2" />
                   Sign In
                 </Link>
                 <Link
                   to="/register"
                   className="btn-modern btn-primary px-8 py-3 text-lg font-bold glow no-underline"
                 >
-                  <span className="text-2xl mr-3">🌟</span>
                   Get Started
                 </Link>
               </>
@@ -231,13 +244,16 @@ const Navbar = () => {
               className="p-2 rounded-lg hover:bg-white/10 transition-all duration-300"
               whileTap={{ scale: 0.95 }}
             >
-              <motion.span 
-                className="text-2xl text-white"
+              <motion.svg
+                className="w-6 h-6 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
                 animate={{ rotate: isMenuOpen ? 90 : 0 }}
                 transition={{ duration: 0.3 }}
               >
-                ☰
-              </motion.span>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </motion.svg>
             </motion.button>
           </div>
         </div>
@@ -270,16 +286,16 @@ const Navbar = () => {
 
                     {/* Navigation Links */}
                     {[
-                      { to: '/dashboard', label: 'Dashboard', icon: '🏠' },
-                      { to: '/adventure/generate', label: 'Generate Adventure', icon: '✨' },
-                      { to: '/inventory', label: 'My Inventory', icon: '🎒' },
-                      { to: '/events', label: 'Events', icon: '🎉' },
-                      { to: '/friends', label: 'Friends', icon: '👥' },
-                      { to: '/leaderboard', label: 'Leaderboard', icon: '🏆' },
-                      { to: '/profile', label: 'Profile', icon: '👤' },
-                      { to: '/notifications', label: 'Notifications', icon: '🔔' },
-                      { to: '/adventures', label: 'My Adventures', icon: '🗺️' },
-                      { to: '/agent', label: 'AI Assistant', icon: '🤖' }
+                      { to: '/dashboard', label: 'Dashboard', Icon: HomeIcon },
+                      { to: '/adventure/generate', label: 'Plan Trip', Icon: SparklesIcon },
+                      { to: '/inventory', label: 'My Inventory', Icon: BriefcaseIcon },
+                      { to: '/events', label: 'Events', Icon: CalendarIcon },
+                      { to: '/friends', label: 'Friends', Icon: UserGroupIcon },
+                      { to: '/leaderboard', label: 'Leaderboard', Icon: TrophyIcon },
+                      { to: '/profile', label: 'Profile', Icon: UserIcon },
+                      { to: '/notifications', label: 'Notifications', Icon: BellIcon },
+                      { to: '/adventures', label: 'My Trips', Icon: MapIcon },
+                      { to: '/agent', label: 'AI Assistant', Icon: CpuChipIcon }
                     ].map((item, index) => (
                       <motion.div
                         key={item.to}
@@ -292,9 +308,7 @@ const Navbar = () => {
                           className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group"
                           onClick={() => setIsMenuOpen(false)}
                         >
-                          <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
-                            {item.icon}
-                          </span>
+                          <item.Icon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
                           <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
                             {item.label}
                           </span>
@@ -310,7 +324,7 @@ const Navbar = () => {
                       }}
                       className="flex items-center space-x-3 px-4 py-3 w-full text-left hover:bg-red-500/20 transition-colors duration-200 group"
                     >
-                      <span className="text-2xl group-hover:scale-110 transition-transform duration-300">🚪</span>
+                      <ArrowRightOnRectangleIcon className="w-5 h-5 text-red-400 group-hover:text-red-300 transition-colors duration-300" />
                       <span className="text-red-400 group-hover:text-red-300 transition-colors duration-300 font-semibold text-lg">
                         Sign Out
                       </span>
@@ -323,7 +337,7 @@ const Navbar = () => {
                       className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group no-underline"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      <span className="text-2xl group-hover:scale-110 transition-transform duration-300">🔑</span>
+                      <KeyIcon className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
                       <span className="text-white group-hover:text-purple-300 transition-colors duration-300 font-semibold text-lg">
                         Sign In
                       </span>
@@ -333,7 +347,6 @@ const Navbar = () => {
                       className="flex items-center space-x-3 px-4 py-3 hover:bg-white/10 transition-colors duration-200 group mx-4 mt-2 btn-modern btn-primary justify-center no-underline"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      <span className="text-2xl group-hover:scale-110 transition-transform duration-300">🌟</span>
                       <span className="font-bold text-lg">Get Started</span>
                     </Link>
                   </>

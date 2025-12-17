@@ -2,6 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
+import logoIcon from '../assets/images/tripblip_navbar_icon.jpg';
+import { 
+  SparklesIcon, 
+  RocketLaunchIcon, 
+  KeyIcon,
+  MapPinIcon,
+  UserGroupIcon,
+  ClockIcon,
+  CurrencyDollarIcon,
+  ChartBarIcon,
+  MapIcon,
+  CalendarIcon,
+  SunIcon,
+  UserIcon
+} from '@heroicons/react/24/outline';
 
 const Home = () => {
   const { isAuthenticated } = useAuth();
@@ -90,24 +105,31 @@ const Home = () => {
         {/* Hero Section */}
         <section className="relative min-vh-100 d-flex align-items-center justify-content-center px-3">
           <div className="container text-center">
-            <motion.div variants={itemVariants} className="mb-8">
+            <motion.div variants={itemVariants} className="mb-8 flex items-center justify-center gap-6">
+              <motion.img
+                src={logoIcon}
+                alt="TripBlip Logo"
+                className="w-20 h-20 md:w-28 md:h-28 object-contain"
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+              />
               <motion.h1 
-                className="display-title mb-3" style={{ fontSize: 'clamp(42px, 6vw, 88px)' }}
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 1, ease: "easeOut" }}
+                className="display-title mb-0" style={{ fontSize: 'clamp(48px, 8vw, 120px)' }}
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
               >
                 <span className="gradient-text">tripblip</span>
-                <br />
-                <span className="gradient-text-secondary">MAG 2.0</span>
               </motion.h1>
+            </motion.div>
               
               <motion.p 
                 className="subtitle mb-4 mx-auto" style={{ maxWidth: 900, fontSize: 'clamp(16px, 2.2vw, 24px)' }}
                 variants={itemVariants}
               >
-                Your AI-powered adventure companion. Discover extraordinary experiences, 
-                connect with fellow explorers, and create memories that last forever.
+                Plan local day trips with friends. Get personalized itineraries, 
+                real-time cost estimates, and seamless coordination for your perfect day out.
               </motion.p>
             </motion.div>
 
@@ -121,15 +143,15 @@ const Home = () => {
                     to="/adventure/generate"
                     className="btn-modern btn-primary text-lg px-8 py-4 glow"
                   >
-                    <span className="text-2xl mr-2">✨</span>
-                    Generate Adventure
+                    <SparklesIcon className="w-6 h-6 mr-2" />
+                    Plan Day Trip
                   </Link>
                   <Link
                     to="/dashboard"
                     className="btn-modern btn-glass text-lg px-8 py-4"
                   >
-                    <span className="text-2xl mr-2">🚀</span>
-                    Go to Dashboard
+                    <ChartBarIcon className="w-6 h-6 mr-2" />
+                    Dashboard
                   </Link>
                 </>
               ) : (
@@ -138,14 +160,14 @@ const Home = () => {
                     to="/register"
                     className="btn-modern btn-primary text-lg px-8 py-4 glow"
                   >
-                    <span className="text-2xl mr-2">🌟</span>
-                    Start Your Journey
+                    <RocketLaunchIcon className="w-6 h-6 mr-2" />
+                    Get Started
                   </Link>
                   <Link
                     to="/login"
                     className="btn-modern btn-glass text-lg px-8 py-4"
                   >
-                    <span className="text-2xl mr-2">🔑</span>
+                    <KeyIcon className="w-6 h-6 mr-2" />
                     Sign In
                   </Link>
                 </>
@@ -159,21 +181,21 @@ const Home = () => {
             >
               {[
                 {
-                  icon: '🤖',
-                  title: 'AI-Powered',
-                  description: 'Personalized adventures crafted by advanced AI',
+                  Icon: SparklesIcon,
+                  title: 'AI-Powered Planning',
+                  description: 'Get personalized day trip itineraries tailored to your interests and location',
                   gradient: 'from-blue-500 to-purple-500'
                 },
                 {
-                  icon: '🌍',
-                  title: 'Global Discovery',
-                  description: 'Explore hidden gems around the world and in your town!',
+                  Icon: CurrencyDollarIcon,
+                  title: 'Cost Estimates',
+                  description: 'See real-time cost estimates for your entire day trip before you go',
                   gradient: 'from-green-500 to-blue-500'
                 },
                 {
-                  icon: '👥',
-                  title: 'Social Adventure',
-                  description: 'Connect and plan day trips with friends',
+                  Icon: UserGroupIcon,
+                  title: 'Plan Together',
+                  description: 'Coordinate with friends and plan group day trips seamlessly',
                   gradient: 'from-pink-500 to-red-500'
                 }
               ].map((feature, index) => (
@@ -185,10 +207,12 @@ const Home = () => {
                   whileTap={{ scale: 0.95 }}
                 >
                   <motion.div 
-                    className={`text-6xl mb-4 float`}
+                    className="flex justify-center mb-4"
                     style={{ animationDelay: `${index * 0.5}s` }}
                   >
-                    {feature.icon}
+                    <div className={`p-3 rounded-xl bg-gradient-to-r ${feature.gradient} opacity-20 group-hover:opacity-30 transition-opacity duration-300`}>
+                      <feature.Icon className="w-8 h-8 text-white" />
+                    </div>
                   </motion.div>
                   <h3 className="text-2xl font-black mb-4 gradient-text" style={{ fontFamily: 'Poppins, sans-serif' }}>{feature.title}</h3>
                   <p className="text-gray-300 leading-relaxed font-medium" style={{ fontFamily: 'Poppins, sans-serif' }}>{feature.description}</p>
@@ -209,13 +233,13 @@ const Home = () => {
               className="text-center mb-20"
             >
               <h2 className="text-5xl md:text-6xl font-bold mb-8">
-                <span className="gradient-text-accent">Why Choose</span>
+                <span className="gradient-text-accent">Plan Your Perfect</span>
                 <br />
-                <span className="gradient-text-secondary">tripblip?</span>
+                <span className="gradient-text-secondary">Day Trip</span>
               </h2>
               <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-                Experience the future of adventure planning with cutting-edge technology, 
-                real-time updates, and a vibrant community of explorers.
+                Create memorable local experiences with AI-powered planning, 
+                real-time cost tracking, and seamless group coordination.
               </p>
             </motion.div>
 
@@ -223,34 +247,34 @@ const Home = () => {
               <motion.div variants={itemVariants} className="col-lg-6">
                 {[
                   {
-                    icon: '🎯',
-                    title: 'Precision Planning',
-                    description: 'AI algorithms analyze your preferences, weather, and local events to create the perfect itinerary.'
+                    Icon: MapPinIcon,
+                    title: 'Smart Itineraries',
+                    description: 'AI creates optimized day trip plans based on your location, interests, and time constraints.'
                   },
                   {
-                    icon: '⚡',
-                    title: 'Real-Time Updates',
-                    description: 'Get instant notifications about weather changes, event updates, and adventure progress.'
+                    Icon: CurrencyDollarIcon,
+                    title: 'Cost Tracking',
+                    description: 'Get real-time cost estimates for activities, food, and transportation throughout your day.'
                   },
                   {
-                    icon: '🎨',
-                    title: 'Personalized Experience',
-                    description: 'Every adventure is uniquely tailored to your interests, budget, and available time.'
+                    Icon: ClockIcon,
+                    title: 'Time Optimization',
+                    description: 'Smart scheduling ensures you make the most of your day with optimal timing and travel routes.'
                   },
                   {
-                    icon: '🏆',
-                    title: 'Achievement System',
-                    description: 'Earn badges, climb leaderboards, and unlock exclusive adventures as you explore.'
+                    Icon: UserGroupIcon,
+                    title: 'Group Coordination',
+                    description: 'Plan together with friends, share itineraries, and coordinate schedules seamlessly.'
                   }
                 ].map((feature, index) => (
                   <motion.div
                     key={index}
                     variants={itemVariants}
-                    className="d-flex align-items-start gap-3 group mb-3"
+                    className="d-flex align-items-start gap-4 group mb-6"
                     whileHover={{ x: 10 }}
                   >
-                    <div className="text-4xl group-hover:scale-110 transition-transform duration-300">
-                      {feature.icon}
+                    <div className="flex-shrink-0 p-3 rounded-xl bg-gradient-to-br from-purple-500/20 to-green-500/20 group-hover:scale-110 transition-transform duration-300">
+                      <feature.Icon className="w-6 h-6 text-white" />
                     </div>
                     <div>
                       <h3 className="text-xl font-bold mb-2 gradient-text">{feature.title}</h3>
@@ -264,36 +288,40 @@ const Home = () => {
                 variants={itemVariants}
                 className="col-lg-6"
               >
-                <div className="card-modern p-8 float">
+                <div className="card-modern p-6 float">
                   <div className="text-center">
-                    <div className="text-8xl mb-4">🗺️</div>
-                    <h3 className="text-2xl font-bold mb-4 gradient-text">Interactive Map</h3>
-                    <p className="text-gray-300 mb-6">
-                      Explore your adventure route with our interactive 3D map interface
+                    <div className="flex justify-center mb-4">
+                      <div className="p-4 rounded-xl bg-gradient-to-br from-purple-500/20 to-green-500/20">
+                        <MapIcon className="w-10 h-10 text-white" />
+                      </div>
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 gradient-text">Trip Overview</h3>
+                    <p className="text-gray-300 mb-4 text-sm">
+                      Visualize your day trip with interactive maps, timeline, and cost breakdown
                     </p>
-                    <div className="row g-3">
+                    <div className="row g-2">
                       <div className="col-6">
-                        <div className="card-modern p-4 text-center">
-                        <div className="text-2xl mb-2">📍</div>
-                        <div className="text-sm font-semibold">Locations</div>
+                        <div className="card-modern p-3 text-center">
+                          <MapPinIcon className="w-5 h-5 mx-auto mb-1 text-purple-400" />
+                          <div className="text-xs font-semibold">Locations</div>
                         </div>
                       </div>
                       <div className="col-6">
-                        <div className="card-modern p-4 text-center">
-                        <div className="text-2xl mb-2">⏰</div>
-                        <div className="text-sm font-semibold">Timeline</div>
+                        <div className="card-modern p-3 text-center">
+                          <ClockIcon className="w-5 h-5 mx-auto mb-1 text-green-400" />
+                          <div className="text-xs font-semibold">Timeline</div>
                         </div>
                       </div>
                       <div className="col-6">
-                        <div className="card-modern p-4 text-center">
-                        <div className="text-2xl mb-2">🌤️</div>
-                        <div className="text-sm font-semibold">Weather</div>
+                        <div className="card-modern p-3 text-center">
+                          <SunIcon className="w-5 h-5 mx-auto mb-1 text-yellow-400" />
+                          <div className="text-xs font-semibold">Weather</div>
                         </div>
                       </div>
                       <div className="col-6">
-                        <div className="card-modern p-4 text-center">
-                        <div className="text-2xl mb-2">👥</div>
-                        <div className="text-sm font-semibold">Friends</div>
+                        <div className="card-modern p-3 text-center">
+                          <CurrencyDollarIcon className="w-5 h-5 mx-auto mb-1 text-emerald-400" />
+                          <div className="text-xs font-semibold">Cost</div>
                         </div>
                       </div>
                     </div>
@@ -309,13 +337,13 @@ const Home = () => {
           <div className="container text-center px-3">
             <motion.div variants={itemVariants}>
               <h2 className="text-5xl md:text-6xl font-bold mb-8">
-                <span className="gradient-text">Ready to</span>
+                <span className="gradient-text">Start Planning</span>
                 <br />
-                <span className="gradient-text-secondary">Explore?</span>
+                <span className="gradient-text-secondary">Your Day Trip</span>
               </h2>
               <p className="text-xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
-                Join thousands of adventurers who are already discovering their cities 
-                with AI-powered recommendations and creating unforgettable memories.
+                Join others who are planning perfect local day trips with friends, 
+                getting accurate cost estimates, and making the most of their time together.
               </p>
               
               {!isAuthenticated && (
@@ -327,11 +355,22 @@ const Home = () => {
                     to="/register"
                     className="btn-modern btn-primary text-xl px-12 py-6 glow-secondary pulse"
                   >
-                    <span className="text-3xl mr-3">🚀</span>
-                    Start Your Adventure Now
+                    <RocketLaunchIcon className="w-7 h-7 mr-3" />
+                    Get Started Free
                   </Link>
-                  <div className="text-gray-400 text-sm">
-                    ✨ Free to join • 🎯 Instant setup • 🌍 Global community
+                  <div className="text-gray-400 text-sm flex items-center gap-4">
+                    <span className="flex items-center gap-1">
+                      <SparklesIcon className="w-4 h-4" />
+                      Free to join
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <ClockIcon className="w-4 h-4" />
+                      Instant setup
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <UserGroupIcon className="w-4 h-4" />
+                      Plan with friends
+                    </span>
                   </div>
                 </motion.div>
               )}

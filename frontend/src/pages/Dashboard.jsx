@@ -8,6 +8,18 @@ import { adventureApi } from '../api/adventureApi';
 import { externalApi } from '../api/externalApi';
 import InventoryWidget from '../components/InventoryWidget';
 import toast from 'react-hot-toast';
+import {
+  HandRaisedIcon,
+  SunIcon,
+  CloudIcon,
+  SparklesIcon,
+  CalendarIcon,
+  UserGroupIcon,
+  MapIcon,
+  ChartBarIcon,
+  LightBulbIcon,
+  RocketLaunchIcon
+} from '@heroicons/react/24/outline';
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -108,19 +120,24 @@ const Dashboard = () => {
           className="mb-8"
         >
           <div className="bg-gradient-to-r from-purple-600 to-emerald-500 header-hero text-white">
-            <h1 className="text-3xl font-bold mb-2">
-              {getGreeting()}, {user?.name}! 👋
-            </h1>
+            <div className="flex items-center gap-3 mb-2">
+              <h1 className="text-3xl font-bold">
+                {getGreeting()}, {user?.name}!
+              </h1>
+              <HandRaisedIcon className="w-8 h-8" />
+            </div>
             <p className="text-emerald-100 text-lg">
-              Ready for your next adventure? Let's explore what's around you.
+              Ready for your next day trip? Let's plan something together.
             </p>
             {weather && (
               <div className="mt-4 flex items-center space-x-4">
-                <span className="text-2xl">
-                  {weather.condition === 'Clear' ? '☀️' : 
-                   weather.condition === 'Clouds' ? '☁️' : 
-                   weather.condition === 'Rain' ? '🌧️' : '🌤️'}
-                </span>
+                {weather.condition === 'Clear' ? (
+                  <SunIcon className="w-8 h-8 text-yellow-300" />
+                ) : weather.condition === 'Clouds' ? (
+                  <CloudIcon className="w-8 h-8 text-gray-300" />
+                ) : (
+                  <CloudIcon className="w-8 h-8 text-blue-300" />
+                )}
                 <span className="text-lg">
                   {weather.temperature}°F • {weather.condition}
                 </span>
@@ -139,8 +156,9 @@ const Dashboard = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="bg-white rounded-xl shadow-lg p-4"
             >
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                Quick Actions 🚀
+              <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <RocketLaunchIcon className="w-6 h-6" />
+                Quick Actions
               </h2>
               <div className="row g-3">
                 <Link
@@ -148,10 +166,10 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <div className="text-3xl">🎯</div>
+                    <SparklesIcon className="w-8 h-8" />
                     <div>
-                      <h3 className="text-lg font-semibold">Generate Adventure</h3>
-                      <p className="text-blue-100">Create a new personalized adventure</p>
+                      <h3 className="text-lg font-semibold">Plan Day Trip</h3>
+                      <p className="text-blue-100">Create a personalized itinerary</p>
                     </div>
                   </div>
                 </Link>
@@ -161,7 +179,7 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <div className="text-3xl">📅</div>
+                    <CalendarIcon className="w-8 h-8" />
                     <div>
                       <h3 className="text-lg font-semibold">Browse Events</h3>
                       <p className="text-purple-100">Discover local events and meetups</p>
@@ -174,7 +192,7 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-green-500 to-green-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <div className="text-3xl">👥</div>
+                    <UserGroupIcon className="w-8 h-8" />
                     <div>
                       <h3 className="text-lg font-semibold">Connect</h3>
                       <p className="text-green-100">Find and invite friends</p>
@@ -187,10 +205,10 @@ const Dashboard = () => {
                   className="group p-4 bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg text-white transition-all duration-200"
                 >
                   <div className="flex items-center space-x-4">
-                    <div className="text-3xl">🗺️</div>
+                    <MapIcon className="w-8 h-8" />
                     <div>
-                      <h3 className="text-lg font-semibold">My Adventures</h3>
-                      <p className="text-orange-100">View your adventure history</p>
+                      <h3 className="text-lg font-semibold">My Trips</h3>
+                      <p className="text-orange-100">View your trip history</p>
                     </div>
                   </div>
                 </Link>
@@ -205,8 +223,9 @@ const Dashboard = () => {
               className="bg-white rounded-xl shadow-lg p-4 lift"
             >
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-gray-900">
-                  Recent Adventures 🗺️
+                <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                  <MapIcon className="w-6 h-6" />
+                  Recent Trips
                 </h2>
                 <Link
                   to="/adventures"
@@ -251,18 +270,18 @@ const Dashboard = () => {
                 </div>
               ) : (
                 <div className="text-center py-8">
-                  <div className="text-4xl mb-4">🗺️</div>
+                  <MapIcon className="w-16 h-16 mx-auto mb-4 text-gray-400" />
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                    No adventures yet
+                    No trips yet
                   </h3>
                   <p className="text-gray-600 mb-4">
-                    Generate your first adventure to get started!
+                    Plan your first day trip to get started!
                   </p>
                   <Link
                     to="/adventure/generate"
                     className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200"
                   >
-                    Generate Adventure
+                    Plan Day Trip
                   </Link>
                 </div>
               )}
@@ -288,8 +307,9 @@ const Dashboard = () => {
                 transition={{ duration: 0.8, delay: 0.3 }}
                 className="bg-white rounded-xl shadow-lg p-4"
               >
-                <h2 className="text-xl font-bold text-gray-900 mb-4">
-                  Your Stats 📊
+                <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <ChartBarIcon className="w-5 h-5" />
+                  Your Stats
                 </h2>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -328,8 +348,9 @@ const Dashboard = () => {
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="bg-white rounded-xl shadow-lg p-4"
               >
-                <h2 className="text-xl font-bold text-gray-900 mb-4">
-                  Nearby Events 📅
+                <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <CalendarIcon className="w-5 h-5" />
+                  Nearby Events
                 </h2>
                 <div className="space-y-4">
                   {nearbyEvents.map((event, index) => (
@@ -359,8 +380,9 @@ const Dashboard = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-4 border border-yellow-200"
             >
-              <h2 className="text-xl font-bold text-gray-900 mb-4">
-                💡 Pro Tip
+              <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                <LightBulbIcon className="w-5 h-5" />
+                Pro Tip
               </h2>
               <p className="text-gray-700 text-sm">
                 {getTimeOfDay() === 'morning' && "Perfect time for outdoor adventures and coffee shop visits!"}

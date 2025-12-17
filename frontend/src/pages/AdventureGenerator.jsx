@@ -6,6 +6,22 @@ import { useAdventure } from '../contexts/AdventureContext';
 import { adventureApi } from '../api/adventureApi';
 import { externalApi } from '../api/externalApi';
 import toast from 'react-hot-toast';
+import {
+  SparklesIcon,
+  ClockIcon,
+  UserGroupIcon,
+  UserIcon,
+  RocketLaunchIcon,
+  BoltIcon,
+  ExclamationTriangleIcon,
+  MusicalNoteIcon,
+  PaintBrushIcon,
+  LeafIcon,
+  BuildingOfficeIcon,
+  ShoppingBagIcon,
+  FilmIcon,
+  CalendarIcon
+} from '@heroicons/react/24/outline';
 
 const AdventureGenerator = () => {
   const { user } = useAuth();
@@ -158,8 +174,9 @@ const AdventureGenerator = () => {
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          What interests you? 🎯
+        <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-2">
+          <SparklesIcon className="w-8 h-8 text-purple-600" />
+          What interests you?
         </h2>
         <p className="text-gray-600">
           Select your interests to personalize your adventure
@@ -177,17 +194,32 @@ const AdventureGenerator = () => {
                 : 'border-gray-200 hover:border-gray-300 text-gray-700'
             }`}
           >
-            <div className="text-2xl mb-2">
-              {interest === 'food' ? '🍕' :
-               interest === 'music' ? '🎵' :
-               interest === 'art' ? '🎨' :
-               interest === 'nature' ? '🌿' :
-               interest === 'nightlife' ? '🌃' :
-               interest === 'culture' ? '🏛️' :
-               interest === 'sports' ? '⚽' :
-               interest === 'shopping' ? '🛍️' :
-               interest === 'entertainment' ? '🎭' :
-               '🎯'}
+            <div className="mb-2 flex justify-center">
+              {interest === 'food' ? (
+                <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
+                  <span className="text-lg">🍕</span>
+                </div>
+              ) : interest === 'music' ? (
+                <MusicalNoteIcon className="w-8 h-8 text-purple-600" />
+              ) : interest === 'art' ? (
+                <PaintBrushIcon className="w-8 h-8 text-pink-600" />
+              ) : interest === 'nature' ? (
+                <LeafIcon className="w-8 h-8 text-green-600" />
+              ) : interest === 'nightlife' ? (
+                <BuildingOfficeIcon className="w-8 h-8 text-indigo-600" />
+              ) : interest === 'culture' ? (
+                <BuildingOfficeIcon className="w-8 h-8 text-amber-600" />
+              ) : interest === 'sports' ? (
+                <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                  <span className="text-lg">⚽</span>
+                </div>
+              ) : interest === 'shopping' ? (
+                <ShoppingBagIcon className="w-8 h-8 text-rose-600" />
+              ) : interest === 'entertainment' ? (
+                <FilmIcon className="w-8 h-8 text-red-600" />
+              ) : (
+                <SparklesIcon className="w-8 h-8 text-gray-600" />
+              )}
             </div>
             <div className="font-medium capitalize">{interest}</div>
           </button>
@@ -213,8 +245,9 @@ const AdventureGenerator = () => {
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          How much time do you have? ⏰
+        <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-2">
+          <ClockIcon className="w-8 h-8 text-blue-600" />
+          How much time do you have?
         </h2>
         <p className="text-gray-600">
           Choose your adventure duration
@@ -269,8 +302,9 @@ const AdventureGenerator = () => {
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          Adventure style? 👥
+        <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-2">
+          <UserGroupIcon className="w-8 h-8 text-green-600" />
+          Trip style?
         </h2>
         <p className="text-gray-600">
           How would you like to experience this adventure?
@@ -279,9 +313,9 @@ const AdventureGenerator = () => {
 
       <div className="grid md:grid-cols-3 gap-4">
         {[
-          { value: 'solo', label: 'Solo Adventure', icon: '🚶', desc: 'Explore on your own' },
-          { value: 'friends', label: 'With Friends', icon: '👥', desc: 'Invite friends to join' },
-          { value: 'host_event', label: 'Host Event', icon: '🎉', desc: 'Create a public event' }
+          { value: 'solo', label: 'Solo Trip', Icon: UserIcon, desc: 'Explore on your own' },
+          { value: 'friends', label: 'With Friends', Icon: UserGroupIcon, desc: 'Invite friends to join' },
+          { value: 'host_event', label: 'Host Event', Icon: CalendarIcon, desc: 'Create a public event' }
         ].map((option) => (
           <button
             key={option.value}
@@ -292,7 +326,9 @@ const AdventureGenerator = () => {
                 : 'border-gray-200 hover:border-gray-300 text-gray-700'
             }`}
           >
-            <div className="text-3xl mb-3">{option.icon}</div>
+            <div className="flex justify-center mb-3">
+              <option.Icon className="w-10 h-10" />
+            </div>
             <div className="font-semibold mb-2">{option.label}</div>
             <div className="text-sm opacity-75">{option.desc}</div>
           </button>
@@ -310,8 +346,9 @@ const AdventureGenerator = () => {
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          Adventure level? 🎯
+        <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-2">
+          <BoltIcon className="w-8 h-8 text-yellow-600" />
+          Activity level?
         </h2>
         <p className="text-gray-600">
           Choose your comfort level for this adventure
@@ -320,9 +357,9 @@ const AdventureGenerator = () => {
 
       <div className="grid md:grid-cols-3 gap-4">
         {[
-          { value: 'beginner', label: 'Beginner', icon: '🌱', desc: 'Easy and relaxed' },
-          { value: 'intermediate', label: 'Intermediate', icon: '🚀', desc: 'Moderate challenge' },
-          { value: 'advanced', label: 'Advanced', icon: '⚡', desc: 'Full adventure mode' }
+          { value: 'beginner', label: 'Relaxed', Icon: LeafIcon, desc: 'Easy and laid back' },
+          { value: 'intermediate', label: 'Moderate', Icon: RocketLaunchIcon, desc: 'Moderate activity' },
+          { value: 'advanced', label: 'Active', Icon: BoltIcon, desc: 'Full day adventure' }
         ].map((option) => (
           <button
             key={option.value}
@@ -333,7 +370,9 @@ const AdventureGenerator = () => {
                 : 'border-gray-200 hover:border-gray-300 text-gray-700'
             }`}
           >
-            <div className="text-3xl mb-3">{option.icon}</div>
+            <div className="flex justify-center mb-3">
+              <option.Icon className="w-10 h-10" />
+            </div>
             <div className="font-semibold mb-2">{option.label}</div>
             <div className="text-sm opacity-75">{option.desc}</div>
           </button>
@@ -351,8 +390,9 @@ const AdventureGenerator = () => {
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          Ready to generate? 🎉
+        <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-2">
+          <RocketLaunchIcon className="w-8 h-8 text-green-600" />
+          Ready to generate?
         </h2>
         <p className="text-gray-600">
           Review your preferences and generate your adventure
@@ -389,9 +429,9 @@ const AdventureGenerator = () => {
       {!userLocation && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
           <div className="flex items-center">
-            <span className="text-yellow-600 mr-2">⚠️</span>
+            <ExclamationTriangleIcon className="w-5 h-5 text-yellow-600 mr-2" />
             <span className="text-yellow-800">
-              Location access is required to generate personalized adventures.
+              Location access is required to generate personalized day trips.
             </span>
           </div>
         </div>

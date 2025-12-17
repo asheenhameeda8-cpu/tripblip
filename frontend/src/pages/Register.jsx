@@ -43,9 +43,13 @@ const Register = () => {
 
     setLoading(true);
     try {
-      await register(formData.name, formData.email, formData.password);
+      const result = await register(formData.name, formData.email, formData.password);
+      if (!result.success) {
+        toast.error(result.message || 'Registration failed');
+      }
     } catch (error) {
-      // Error is handled in the AuthContext
+      console.error('Registration error:', error);
+      toast.error(error.message || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }
