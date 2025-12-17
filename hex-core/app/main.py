@@ -4,6 +4,9 @@ from fastapi.responses import Response
 from .routes.agent import router as agent_router
 from .routes.health import router as health_router
 from .routes.session import router as session_router
+from .routes.adventure import router as adventure_router
+from .routes.gamification import router as gamification_router
+from .routes.social import router as social_router
 from .settings import settings
 from .logging_config import get_logger, RequestLogger, ErrorLogger
 import time
@@ -163,6 +166,9 @@ def root():
 app.include_router(agent_router, prefix="/agent", tags=["agent"])
 app.include_router(health_router, tags=["health"])
 app.include_router(session_router, prefix="/api", tags=["sessions"])
+app.include_router(adventure_router, prefix="/api/adventures", tags=["adventures"])
+app.include_router(gamification_router, prefix="/api/gamification", tags=["gamification"])
+app.include_router(social_router, prefix="/api/social", tags=["social"])
 
 
 if __name__ == "__main__":

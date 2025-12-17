@@ -34,7 +34,7 @@ cd server && npm install
 cd ..
 
 echo "📦 Installing frontend dependencies..."
-cd client && npm install
+cd frontend && npm install
 cd ..
 
 # Generate JWT secret if not provided

@@ -5,9 +5,13 @@
  * Ensures optimal real-time updates for both frontend and backend
  */
 
-const { spawn } = require('child_process');
-const path = require('path');
-const fs = require('fs');
+import { spawn } from 'child_process';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 console.log(' Starting Tripblip Development Environment with Real-time Updates...\n');
 
@@ -30,11 +34,11 @@ function log(message, color = colors.reset) {
 }
 
 // Check if required directories exist
-const clientDir = path.join(__dirname, 'client');
+const frontendDir = path.join(__dirname, 'frontend');
 const serverDir = path.join(__dirname, 'server');
 
-if (!fs.existsSync(clientDir)) {
-  log('Client directory not found!', colors.red);
+if (!fs.existsSync(frontendDir)) {
+  log('Frontend directory not found!', colors.red);
   process.exit(1);
 }
 
@@ -43,62 +47,126 @@ if (!fs.existsSync(serverDir)) {
   process.exit(1);
 }
 
-// Start backend server
-log('Starting Backend Server...', colors.blue);
-const serverProcess = spawn('node', ['server.js'], {
-  cwd: serverDir,
-  stdio: 'inherit',
-  shell: true,
-  env: {
-    ...process.env,
-    NODE_ENV: 'development',
-    CHOKIDAR_USEPOLLING: 'true', // For better file watching
-    VITE_HMR: 'true'
-  }
-});
+// Check and install dependencies if needed
+const serverNodeModules = path.join(serverDir, 'node_modules');
+const frontendNodeModules = path.join(frontendDir, 'node_modules');
 
-// Wait a moment for server to start
-setTimeout(() => {
-  // Start frontend with enhanced settings
-  log('Starting Frontend with Hot Module Replacement...', colors.cyan);
-  const clientProcess = spawn('npm', ['run', 'dev'], {
-    cwd: clientDir,
+async function checkAndInstallDependencies() {
+  const promises = [];
+  
+  // Check server dependencies
+  if (!fs.existsSync(serverNodeModules)) {
+    log('Installing server dependencies...', colors.yellow);
+    promises.push(
+      new Promise((resolve, reject) => {
+        const install = spawn('npm', ['install', '--legacy-peer-deps'], {
+          cwd: serverDir,
+          stdio: 'inherit',
+          shell: true
+        });
+        install.on('close', (code) => {
+          if (code === 0) {
+            log('Server dependencies installed!', colors.green);
+            resolve();
+          } else {
+            log('Failed to install server dependencies', colors.red);
+            reject(new Error('Server dependency installation failed'));
+          }
+        });
+      })
+    );
+  }
+  
+  // Check frontend dependencies
+  if (!fs.existsSync(frontendNodeModules)) {
+    log('Installing frontend dependencies...', colors.yellow);
+    promises.push(
+      new Promise((resolve, reject) => {
+        const install = spawn('npm', ['install', '--legacy-peer-deps'], {
+          cwd: frontendDir,
+          stdio: 'inherit',
+          shell: true
+        });
+        install.on('close', (code) => {
+          if (code === 0) {
+            log('Frontend dependencies installed!', colors.green);
+            resolve();
+          } else {
+            log('Failed to install frontend dependencies', colors.red);
+            reject(new Error('Frontend dependency installation failed'));
+          }
+        });
+      })
+    );
+  }
+  
+  if (promises.length > 0) {
+    await Promise.all(promises);
+    log('All dependencies installed. Starting servers...', colors.green);
+  }
+  
+  startServers();
+}
+
+function startServers() {
+
+  // Start backend server
+  log('Starting Backend Server...', colors.blue);
+  const serverProcess = spawn('node', ['server.js'], {
+    cwd: serverDir,
     stdio: 'inherit',
     shell: true,
     env: {
       ...process.env,
       NODE_ENV: 'development',
-      CHOKIDAR_USEPOLLING: 'true',
-      FAST_REFRESH: 'true',
-      GENERATE_SOURCEMAP: 'true'
+      CHOKIDAR_USEPOLLING: 'true', // For better file watching
+      VITE_HMR: 'true'
     }
   });
 
-  // Handle client process events
-  clientProcess.on('error', (error) => {
-    log(`Frontend Error: ${error.message}`, colors.red);
+  // Wait a moment for server to start
+  setTimeout(() => {
+    // Start frontend with enhanced settings
+    log('Starting Frontend with Hot Module Replacement...', colors.cyan);
+    const clientProcess = spawn('npm', ['run', 'dev'], {
+      cwd: frontendDir,
+      stdio: 'inherit',
+      shell: true,
+      env: {
+        ...process.env,
+        NODE_ENV: 'development',
+        CHOKIDAR_USEPOLLING: 'true',
+        FAST_REFRESH: 'true',
+        GENERATE_SOURCEMAP: 'true'
+      }
+    });
+
+    // Handle client process events
+    clientProcess.on('error', (error) => {
+      log(`Frontend Error: ${error.message}`, colors.red);
+    });
+
+    clientProcess.on('exit', (code) => {
+      if (code !== 0) {
+        log(`Frontend exited with code ${code}`, colors.red);
+      }
+      serverProcess.kill();
+      process.exit(code);
+    });
+  }, 2000);
+
+  // Handle server process events
+  serverProcess.on('error', (error) => {
+    log(`Backend Error: ${error.message}`, colors.red);
   });
 
-  clientProcess.on('exit', (code) => {
+  serverProcess.on('exit', (code) => {
     if (code !== 0) {
-      log(`Frontend exited with code ${code}`, colors.red);
+      log(`Backend exited with code ${code}`, colors.red);
     }
-    serverProcess.kill();
     process.exit(code);
   });
-}, 2000);
-
-// Handle server process events
-serverProcess.on('error', (error) => {
-  log(`Backend Error: ${error.message}`, colors.red);
-});
-
-serverProcess.on('exit', (code) => {
-  if (code !== 0) {
-    log(`Backend exited with code ${code}`, colors.red);
-  }
-  process.exit(code);
-});
+}
 
 // Handle process termination
 process.on('SIGINT', () => {
@@ -113,11 +181,17 @@ process.on('SIGTERM', () => {
   process.exit(0);
 });
 
-// Success message
+// Start the dependency check and server startup process
+checkAndInstallDependencies().catch((error) => {
+  log(`Failed to start: ${error.message}`, colors.red);
+  process.exit(1);
+});
+
+// Success message (will be shown after dependencies are installed)
 setTimeout(() => {
   log('Development environment is starting up!', colors.green);
   log('Frontend: http://localhost:5173', colors.green);
   log('Backend API: http://localhost:5000', colors.green);
   log(' Real-time updates are enabled!', colors.green);
   log('Use Ctrl+C to stop both servers', colors.yellow);
-}, 3000);
+}, 5000);

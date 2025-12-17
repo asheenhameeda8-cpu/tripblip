@@ -29,6 +29,7 @@ const eventRoutes = require('./routes/eventRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const externalRoutes = require('./routes/externalRoutes');
 const logsRoutes = require('./routes/logsRoutes');
+const gamificationRoutes = require('./routes/gamificationRoutes');
 
 // Import middleware
 const authenticateJWT = require('./middleware/authenticateJWT');
@@ -222,6 +223,58 @@ io.on('connection', (socket) => {
     socket.emit('room_joined', { room: `adventure_${adventureId}`, type: 'adventure' });
   });
   
+  // Real-time progress tracking
+  socket.on('adventure_progress', async (data) => {
+    const { adventureId, userId, stepIndex, progress } = data;
+    logger.info(`Adventure progress update: ${adventureId}, step ${stepIndex}`);
+    
+    // Broadcast to adventure room
+    io.to(`adventure_${adventureId}`).emit('progress_updated', {
+      adventureId,
+      stepIndex,
+      progress,
+      timestamp: new Date().toISOString()
+    });
+    
+    // Notify user's room
+    io.to(`user_${userId}`).emit('adventure_progress', {
+      adventureId,
+      stepIndex,
+      progress
+    });
+  });
+  
+  // Real-time notifications
+  socket.on('subscribe_notifications', (userId) => {
+    socket.join(`notifications_${userId}`);
+    logger.info(`User ${userId} subscribed to notifications`);
+  });
+  
+  // Live chat for adventures/events
+  socket.on('adventure_chat', (data) => {
+    const { adventureId, userId, message } = data;
+    io.to(`adventure_${adventureId}`).emit('chat_message', {
+      userId,
+      message,
+      timestamp: new Date().toISOString()
+    });
+  });
+  
+  // Event updates
+  socket.on('join_event_room', (eventId) => {
+    socket.join(`event_${eventId}`);
+    logger.info(`User joined event room: ${eventId}`);
+  });
+  
+  socket.on('event_update', (data) => {
+    const { eventId, update } = data;
+    io.to(`event_${eventId}`).emit('event_updated', {
+      eventId,
+      update,
+      timestamp: new Date().toISOString()
+    });
+  });
+  
   // Development mode: Enable file change notifications
   if (process.env.NODE_ENV !== 'production') {
     socket.on('file_changed', (data) => {
@@ -242,11 +295,20 @@ io.on('connection', (socket) => {
   });
 });
 
-// Make io available to routes
+// Initialize real-time service
+const RealtimeService = require('./services/realtimeService');
+const realtimeService = new RealtimeService(io);
+
+// Make io and realtimeService available to routes
 app.use((req, res, next) => {
   req.io = io;
+  req.realtimeService = realtimeService;
   next();
 });
+
+// Store io globally for services
+global.io = io;
+global.realtimeService = realtimeService;
 
 // API Routes
 app.use('/api/auth', authRoutes);
@@ -257,6 +319,7 @@ app.use('/api/events', authenticateJWT, eventRoutes);
 app.use('/api/notifications', authenticateJWT, notificationRoutes);
 app.use('/api/external', externalRoutes);
 app.use('/api/agent', authenticateJWT, agentRoutes);
+app.use('/api/gamification', gamificationRoutes);
 app.use('/api/logs', logsRoutes);
 
 // Health check endpoint

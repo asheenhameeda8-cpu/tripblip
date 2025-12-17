@@ -360,9 +360,9 @@ dev_server() {
 prod_build() {
     log_info "Building for production..."
     
-    # Build client
-    log_info "Building client..."
-    cd client
+    # Build frontend
+    log_info "Building frontend..."
+    cd frontend
     npm run build
     cd ..
     

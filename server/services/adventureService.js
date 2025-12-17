@@ -111,8 +111,17 @@ class AdventureService {
       // Schedule notifications
       await this.scheduleAdventureNotifications(adventure);
 
-      // Update user stats
+      // Update user stats and award points
       await user.updateStats(adventure);
+      
+      // Award points for adventure generation
+      const gamificationService = require('./gamificationService');
+      await gamificationService.awardPoints(
+        userId,
+        10,
+        'Adventure generated',
+        adventure._id.toString()
+      );
 
       const generationTime = Date.now() - startTime;
       logger.info(`Adventure generated for user ${userId} in ${generationTime}ms`);
@@ -238,10 +247,28 @@ class AdventureService {
 
       await adventure.save();
 
-      // Update user stats
+      // Update user stats and award completion points
       const user = await User.findById(userId);
       if (user) {
         await user.updateStats(adventure);
+        
+        // Award points for completion
+        const gamificationService = require('./gamificationService');
+        await gamificationService.awardPoints(
+          userId,
+          50,
+          'Adventure completed',
+          adventure._id.toString()
+        );
+        
+        // Update streak
+        await gamificationService.updateStreak(userId);
+        
+        // Check for badges
+        await gamificationService.checkAndAwardBadges(userId, 'adventure_completed', {
+          adventureId: adventure._id.toString(),
+          feedback: feedback
+        });
       }
 
       // Send completion notification
