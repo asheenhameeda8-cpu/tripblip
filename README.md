@@ -27,6 +27,16 @@ Welcome to tripblip MAG 2.0, your AI-powered adventure companion that creates pe
 - **WebSocket Integration**: Real-time chat and updates
 - **Progress Tracking**: Track your adventure progress in real-time
 
+## Security Improvements
+- JWT-based authentication
+- Environment variable protection
+- Docker container isolation
+- NGINX reverse proxy for production security
+
+## Contribution Notes
+
+Improved documentation structure and clarified deployment instructions.
+
 ##  Architecture
 
 MAG 2.0 follows a modern microservices architecture:
